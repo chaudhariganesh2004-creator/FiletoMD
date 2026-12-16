@@ -1,21 +1,23 @@
 """
-Vercel Python Serverless Function for FiletoMD (entrypoint: api.convert:handler).
-Serves /api/convert and safely falls back to clean-URL static files in public/.
+Vercel Python Serverless Function for FiletoMD (ASGI entrypoint: api.convert:app).
+Converts uploaded documents into clean Markdown using Microsoft's MIT-licensed MarkItDown
+with resilient PDF fallback and zero-retention temp cleanup.
 """
 
 from __future__ import annotations
 
-from http.server import BaseHTTPRequestHandler
-import json
+import logging
 import os
 from pathlib import Path
 import re
 import tempfile
-from urllib.parse import unquote, urlparse
+from urllib.parse import unquote
 
+from fastapi import FastAPI, Request
+from fastapi.responses import FileResponse, JSONResponse, Response
 from markitdown import MarkItDown
 
-MAX_UPLOAD_BYTES = 4 * 1024 * 1024  # 4 MB safe margin under Vercel's 4.5 MB payload cap
+MAX_UPLOAD_BYTES = 4 * 1024 * 1024  # 4 MB safe margin under Vercel's 4.5 MB limit
 PUBLIC_DIR = (Path(__file__).resolve().parent.parent / "public").resolve()
 
 ALLOWED_EXTENSIONS = {
@@ -43,6 +45,9 @@ CONTENT_TYPES = {
     ".xml": "application/xml; charset=utf-8",
 }
 
+# Silence noisy pdfminer font descriptor warnings during conversion
+logging.getLogger("pdfminer").setLevel(logging.ERROR)
+
 _CONVERTER: MarkItDown | None = None
 
 
@@ -56,7 +61,7 @@ def get_converter() -> MarkItDown:
 
 def resolve_public_file(req_path: str) -> Path | None:
     """Safely resolve clean URLs and static assets inside public/."""
-    clean_path = urlparse(req_path).path.lstrip("/")
+    clean_path = (req_path or "").lstrip("/")
     if not clean_path:
         clean_path = "index.html"
 
@@ -79,6 +84,13 @@ def sanitize_filename(raw_name: str) -> tuple[str, str, str]:
     suffix = Path(clean).suffix.lower()
     stem = Path(clean).stem or "converted"
     return clean, stem, suffix
+
+
+def _fallback_pdf_extract(tmp_path: str) -> str:
+    """Fallback text extraction with pdfminer if MarkItDown's pdfplumber pass errors on a font/page."""
+    from pdfminer.high_level import extract_text
+
+    return extract_text(tmp_path) or ""
 
 
 def convert_file_bytes(
@@ -108,16 +120,43 @@ def convert_file_bytes(
             tmp.write(data)
             tmp_path = tmp.name
 
-        result = get_converter().convert(tmp_path)
+        markdown_text = ""
+        try:
+            result = get_converter().convert(tmp_path)
+            markdown_text = result.text_content or ""
+        except Exception as primary_exc:
+            err_lower = str(primary_exc).lower()
+            if "password" in err_lower or "encrypted" in err_lower:
+                return 422, {
+                    "ok": False,
+                    "error": "This PDF is password-protected or encrypted. Unlock it before converting.",
+                }
+            if suffix == ".pdf":
+                markdown_text = _fallback_pdf_extract(tmp_path)
+            else:
+                raise primary_exc
+
+        if suffix == ".pdf" and not markdown_text.strip():
+            markdown_text = (
+                "<!-- No selectable text was found in this PDF. "
+                "It may consist of scanned images without an embedded text layer. -->\n"
+            )
+
         return 200, {
             "ok": True,
             "sourceName": safe_name,
             "filename": f"{stem}.md",
             "bytesIn": len(data),
-            "markdown": result.text_content or "",
+            "markdown": markdown_text,
         }
-    except Exception as exc:  # pragma: no cover - runtime parser failure
-        return 500, {"ok": False, "error": f"Conversion failed: {exc}"}
+    except Exception as exc:
+        err_lower = str(exc).lower()
+        if "password" in err_lower or "encrypted" in err_lower:
+            return 422, {
+                "ok": False,
+                "error": "This PDF is password-protected or encrypted. Unlock it before converting.",
+            }
+        return 500, {"ok": False, "error": f"Conversion failed: {type(exc).__name__}: {exc}"}
     finally:
         if tmp_path and os.path.exists(tmp_path):
             try:
@@ -126,78 +165,66 @@ def convert_file_bytes(
                 pass
 
 
-class handler(BaseHTTPRequestHandler):
-    """Vercel-compatible BaseHTTPRequestHandler for FiletoMD."""
+app = FastAPI(title="FiletoMD API", docs_url=None, redoc_url=None)
 
-    max_upload_bytes = MAX_UPLOAD_BYTES
 
-    def _send_bytes(self, status: int, content_type: str, body: bytes, *, no_store: bool = False) -> None:
-        self.send_response(status)
-        self.send_header("Content-Type", content_type)
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("X-Content-Type-Options", "nosniff")
-        if no_store:
-            self.send_header("Cache-Control", "no-store")
-        if status >= 400:
-            self.send_header("Connection", "close")
-            self.close_connection = True
-        self.end_headers()
-        self.wfile.write(body)
+def _json_response(status: int, payload: dict[str, object]) -> JSONResponse:
+    return JSONResponse(
+        status_code=status,
+        content=payload,
+        headers={
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+        },
+    )
 
-    def _send_json(self, status: int, payload: dict[str, object]) -> None:
-        encoded = json.dumps(payload).encode("utf-8")
-        self._send_bytes(status, "application/json; charset=utf-8", encoded, no_store=True)
 
-    def do_GET(self) -> None:
-        req_path = urlparse(self.path).path
-        if req_path == "/api/convert":
-            self._send_json(
-                200,
-                {
-                    "ok": True,
-                    "service": "filetomd",
-                    "maxUploadBytes": self.max_upload_bytes,
-                    "supportedExtensions": sorted(ALLOWED_EXTENSIONS),
-                },
-            )
-            return
+@app.exception_handler(Exception)
+async def _unhandled_exception_handler(_request: Request, exc: Exception) -> JSONResponse:
+    return _json_response(
+        500,
+        {"ok": False, "error": f"Unexpected server error: {type(exc).__name__}: {exc}"},
+    )
 
-        target = resolve_public_file(req_path)
-        if target is None:
-            self._send_json(404, {"ok": False, "error": "Not found"})
-            return
 
-        ctype = CONTENT_TYPES.get(target.suffix.lower(), "application/octet-stream")
-        self._send_bytes(200, ctype, target.read_bytes())
+@app.get("/api/convert")
+async def api_health() -> JSONResponse:
+    return _json_response(
+        200,
+        {
+            "ok": True,
+            "service": "filetomd",
+            "maxUploadBytes": MAX_UPLOAD_BYTES,
+            "supportedExtensions": sorted(ALLOWED_EXTENSIONS),
+        },
+    )
 
-    def do_POST(self) -> None:
-        if urlparse(self.path).path != "/api/convert":
-            self._send_json(404, {"ok": False, "error": "Not found"})
-            return
 
-        raw_len = self.headers.get("Content-Length", "").strip()
-        if not raw_len.isdigit():
-            self._send_json(400, {"ok": False, "error": "Missing or invalid Content-Length."})
-            return
-
-        length = int(raw_len)
-        if length <= 0:
-            self._send_json(400, {"ok": False, "error": "Empty file payload."})
-            return
-        if length > self.max_upload_bytes:
-            limit_mb = round(self.max_upload_bytes / (1024 * 1024), 1)
-            self._send_json(
-                413,
-                {"ok": False, "error": f"File exceeds {limit_mb} MB serverless upload limit."},
-            )
-            return
-
-        raw_name = self.headers.get("X-Filename", "upload.txt")
-        data = self.rfile.read(length)
-        status, payload = convert_file_bytes(
-            data, raw_name, max_bytes=self.max_upload_bytes
+@app.post("/api/convert")
+async def api_convert(request: Request) -> JSONResponse:
+    raw_len = (request.headers.get("content-length") or "").strip()
+    if raw_len.isdigit() and int(raw_len) > MAX_UPLOAD_BYTES:
+        limit_mb = round(MAX_UPLOAD_BYTES / (1024 * 1024), 1)
+        return _json_response(
+            413,
+            {"ok": False, "error": f"File exceeds {limit_mb} MB serverless upload limit."},
         )
-        self._send_json(status, payload)
 
-    def log_message(self, format: str, *args: object) -> None:
-        return
+    data = await request.body()
+    raw_name = request.headers.get("x-filename", "upload.txt")
+    status, payload = convert_file_bytes(data, raw_name, max_bytes=MAX_UPLOAD_BYTES)
+    return _json_response(status, payload)
+
+
+@app.get("/", response_model=None)
+@app.get("/{full_path:path}", response_model=None)
+async def serve_static(full_path: str = "") -> Response:
+    target = resolve_public_file(full_path)
+    if target is None:
+        return _json_response(404, {"ok": False, "error": "Not found"})
+    ctype = CONTENT_TYPES.get(target.suffix.lower(), "application/octet-stream")
+    return FileResponse(
+        path=target,
+        media_type=ctype,
+        headers={"X-Content-Type-Options": "nosniff"},
+    )

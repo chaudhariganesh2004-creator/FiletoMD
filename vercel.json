@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "functions": {
-    "api/**/*.py": {
+    "api/convert.py": {
       "maxDuration": 60,
       "excludeFiles": "{scripts/**,tests/**,__tests__/**,**/*.test.py}"
     }

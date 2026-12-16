@@ -192,7 +192,12 @@
       try {
         data = JSON.parse(rawText);
       } catch {
-        throw new Error("Server returned HTTP " + res.status);
+        const cleanSnippet = rawText.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 180);
+        throw new Error(
+          cleanSnippet
+            ? `Server error (HTTP ${res.status}): ${cleanSnippet}`
+            : `Server returned HTTP ${res.status}`
+        );
       }
       if (!res.ok || !data.ok) {
         throw new Error(data.error || "Conversion failed");
