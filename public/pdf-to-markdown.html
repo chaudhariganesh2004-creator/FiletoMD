@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PDF to Markdown Converter Online Free | FiletoMD</title>
+  <meta name="description" content="Convert PDF to clean Markdown (.md) online for free. Extract headings, paragraphs, and structured text for ChatGPT, Claude, RAG pipelines, and Obsidian." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FiletoMD" />
+  <meta property="og:title" content="PDF to Markdown Converter Online Free | FiletoMD" />
+  <meta property="og:description" content="Convert PDF to clean Markdown (.md) online for free. Extract headings, paragraphs, and structured text for ChatGPT, Claude, RAG pipelines, and Obsidian." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="PDF to Markdown Converter Online Free | FiletoMD" />
+  <meta name="twitter:description" content="Convert PDF to clean Markdown (.md) online for free. Extract headings, paragraphs, and structured text for ChatGPT, Claude, RAG pipelines, and Obsidian." />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "FiletoMD", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "description": "Convert PDF to clean Markdown (.md) online for free. Extract headings, paragraphs, and structured text for ChatGPT, Claude, RAG pipelines, and Obsidian.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://opensource.org/licenses/MIT"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I convert a PDF to Markdown online?", "acceptedAnswer": {"@type": "Answer", "text": "Drop your .pdf file (up to 4 MB) into FiletoMD, wait a moment for extraction, and copy or download the .md output."}}, {"@type": "Question", "name": "Does PDF to Markdown work for RAG and LLM prompts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Markdown strips PDF layout overhead while keeping headings and sections clear for AI models."}}, {"@type": "Question", "name": "Why is there a 4 MB limit?", "acceptedAnswer": {"@type": "Answer", "text": "FiletoMD runs on serverless Python functions with a 4.5 MB payload ceiling, keeping uploads fast with zero persistence."}}]}]}</script>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">.MD</span>
+        <span>FiletoMD</span>
+      </a>
+      <span class="badge">Free Open-Source Utility • MIT</span>
+    </div>
+
+    <nav class="format-nav" aria-label="Supported converter formats">
+      <a class="format-link" href="/">All Files</a>
+      <a class="format-link active" href="/pdf-to-markdown">PDF to MD</a>
+      <a class="format-link" href="/word-to-markdown">Word (DOCX) to MD</a>
+      <a class="format-link" href="/excel-to-markdown">Excel / CSV to MD</a>
+      <a class="format-link" href="/html-to-markdown">HTML to MD</a>
+      <a class="format-link" href="/ppt-to-markdown">PowerPoint to MD</a>
+    </nav>
+
+    <header class="hero-head">
+      <h1>Free PDF to Markdown Converter</h1>
+      <p class="subtitle">Transform research papers, manuals, invoices, and PDF reports into clean, token-efficient Markdown (.md) files.</p>
+    </header>
+
+    <section class="card">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload file to convert to Markdown">
+        <p class="drop-title">Drop a PDF file here or click to browse</p>
+        <p class="drop-hint">Optimized for .pdf (also supports .docx, .pptx, .xlsx, .html, .csv, .txt up to 4 MB)</p>
+        <input id="fileInput" type="file" accept=".pdf,.docx,.pptx,.xlsx,.xls,.html,.htm,.csv,.json,.xml,.txt,.md,.zip,.msg" hidden />
+      </div>
+
+      <div class="controls">
+        <span id="fileInfo" class="file-pill">No file selected</span>
+        <div class="btn-row">
+          <button id="convertBtn" type="button" class="primary" disabled>Convert to .md</button>
+        </div>
+      </div>
+      <div id="statusMsg" class="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <div class="output-head">
+        <div>
+          <h2 class="output-title">Converted Markdown Output</h2>
+          <div id="stats" class="stats">Waiting for file conversion...</div>
+        </div>
+        <div class="btn-row">
+          <button id="copyBtn" type="button" disabled>Copy Markdown</button>
+          <button id="downloadBtn" type="button" class="primary" disabled>Download .md</button>
+        </div>
+      </div>
+      <textarea id="mdOutput" readonly placeholder="Converted .md content will appear here..."></textarea>
+    </section>
+
+    <section class="seo-grid" aria-label="Key capabilities">
+      <article class="feature-card"><h2>LLM &amp; RAG Optimized</h2><p>Turns multi-page PDF documents into clean Markdown context for ChatGPT, Claude, and vector stores.</p></article>
+      <article class="feature-card"><h2>Structured Output</h2><p>Preserves logical reading flow, headings, and lists instead of raw copy-paste line breaks.</p></article>
+      <article class="feature-card"><h2>Instant .md Export</h2><p>Copy converted Markdown in one click or download a ready-to-use .md file.</p></article>
+    </section>
+
+    <section class="card faq-section">
+      <h2>Frequently Asked Questions</h2>
+      <details class="faq-item"><summary>How do I convert a PDF to Markdown online?</summary><p>Drop your .pdf file (up to 4 MB) into FiletoMD, wait a moment for extraction, and copy or download the .md output.</p></details>
+      <details class="faq-item"><summary>Does PDF to Markdown work for RAG and LLM prompts?</summary><p>Yes. Markdown strips PDF layout overhead while keeping headings and sections clear for AI models.</p></details>
+      <details class="faq-item"><summary>Why is there a 4 MB limit?</summary><p>FiletoMD runs on serverless Python functions with a 4.5 MB payload ceiling, keeping uploads fast with zero persistence.</p></details>
+    </section>
+
+    <footer>
+      <div><strong>Privacy:</strong> Uploaded files (max 4 MB) are converted transiently in ephemeral temp storage and deleted immediately after processing. No files are stored or logged.</div>
+      <div><strong>Attribution:</strong> FiletoMD is an independent, unofficial open-source tool powered by <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener noreferrer">microsoft/markitdown</a> (MIT License). Not affiliated with or endorsed by Microsoft Corporation.</div>
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

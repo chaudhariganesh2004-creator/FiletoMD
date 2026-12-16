@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HTML to Markdown Converter Online Free | FiletoMD</title>
+  <meta name="description" content="Convert HTML pages and snippets (.html, .htm) into clean Markdown (.md). Strip boilerplate tags while keeping headings, links, code, and lists." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FiletoMD" />
+  <meta property="og:title" content="HTML to Markdown Converter Online Free | FiletoMD" />
+  <meta property="og:description" content="Convert HTML pages and snippets (.html, .htm) into clean Markdown (.md). Strip boilerplate tags while keeping headings, links, code, and lists." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="HTML to Markdown Converter Online Free | FiletoMD" />
+  <meta name="twitter:description" content="Convert HTML pages and snippets (.html, .htm) into clean Markdown (.md). Strip boilerplate tags while keeping headings, links, code, and lists." />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "FiletoMD", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "description": "Convert HTML pages and snippets (.html, .htm) into clean Markdown (.md). Strip boilerplate tags while keeping headings, links, code, and lists.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://opensource.org/licenses/MIT"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does HTML to Markdown preserve links and headings?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Semantic headings, paragraphs, lists, and anchor links map cleanly to Markdown syntax."}}, {"@type": "Question", "name": "Can I convert XML or JSON files too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. FiletoMD supports .html, .htm, .xml, .json, and text documents under the same 4 MB limit."}}, {"@type": "Question", "name": "Why upload HTML files instead of pasting URLs?", "acceptedAnswer": {"@type": "Answer", "text": "Uploading files directly avoids SSRF/crawler blocks and ensures exact source parity."}}]}]}</script>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">.MD</span>
+        <span>FiletoMD</span>
+      </a>
+      <span class="badge">Free Open-Source Utility • MIT</span>
+    </div>
+
+    <nav class="format-nav" aria-label="Supported converter formats">
+      <a class="format-link" href="/">All Files</a>
+      <a class="format-link" href="/pdf-to-markdown">PDF to MD</a>
+      <a class="format-link" href="/word-to-markdown">Word (DOCX) to MD</a>
+      <a class="format-link" href="/excel-to-markdown">Excel / CSV to MD</a>
+      <a class="format-link active" href="/html-to-markdown">HTML to MD</a>
+      <a class="format-link" href="/ppt-to-markdown">PowerPoint to MD</a>
+    </nav>
+
+    <header class="hero-head">
+      <h1>Free HTML to Markdown Converter</h1>
+      <p class="subtitle">Convert saved .html and .htm web pages into crisp Markdown (.md) without noisy tags or inline scripts.</p>
+    </header>
+
+    <section class="card">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload file to convert to Markdown">
+        <p class="drop-title">Drop an HTML (.html / .htm) file here or click to browse</p>
+        <p class="drop-hint">Optimized for .html, .htm (also supports .pdf, .docx, .xml, .json up to 4 MB)</p>
+        <input id="fileInput" type="file" accept=".html,.htm,.pdf,.docx,.pptx,.xlsx,.xls,.csv,.json,.xml,.txt,.md,.zip,.msg" hidden />
+      </div>
+
+      <div class="controls">
+        <span id="fileInfo" class="file-pill">No file selected</span>
+        <div class="btn-row">
+          <button id="convertBtn" type="button" class="primary" disabled>Convert to .md</button>
+        </div>
+      </div>
+      <div id="statusMsg" class="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <div class="output-head">
+        <div>
+          <h2 class="output-title">Converted Markdown Output</h2>
+          <div id="stats" class="stats">Waiting for file conversion...</div>
+        </div>
+        <div class="btn-row">
+          <button id="copyBtn" type="button" disabled>Copy Markdown</button>
+          <button id="downloadBtn" type="button" class="primary" disabled>Download .md</button>
+        </div>
+      </div>
+      <textarea id="mdOutput" readonly placeholder="Converted .md content will appear here..."></textarea>
+    </section>
+
+    <section class="seo-grid" aria-label="Key capabilities">
+      <article class="feature-card"><h2>Boilerplate Removal</h2><p>Converts semantic HTML tags into clean Markdown headings, links, and code blocks.</p></article>
+      <article class="feature-card"><h2>Static Site Migration</h2><p>Ideal for migrating legacy HTML pages into Hugo, Next.js MDX, Astro, or Jekyll.</p></article>
+      <article class="feature-card"><h2>Fast &amp; Private</h2><p>Upload an HTML file, inspect the .md preview immediately, and export with zero sign-up.</p></article>
+    </section>
+
+    <section class="card faq-section">
+      <h2>Frequently Asked Questions</h2>
+      <details class="faq-item"><summary>Does HTML to Markdown preserve links and headings?</summary><p>Yes. Semantic headings, paragraphs, lists, and anchor links map cleanly to Markdown syntax.</p></details>
+      <details class="faq-item"><summary>Can I convert XML or JSON files too?</summary><p>Yes. FiletoMD supports .html, .htm, .xml, .json, and text documents under the same 4 MB limit.</p></details>
+      <details class="faq-item"><summary>Why upload HTML files instead of pasting URLs?</summary><p>Uploading files directly avoids SSRF/crawler blocks and ensures exact source parity.</p></details>
+    </section>
+
+    <footer>
+      <div><strong>Privacy:</strong> Uploaded files (max 4 MB) are converted transiently in ephemeral temp storage and deleted immediately after processing. No files are stored or logged.</div>
+      <div><strong>Attribution:</strong> FiletoMD is an independent, unofficial open-source tool powered by <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener noreferrer">microsoft/markitdown</a> (MIT License). Not affiliated with or endorsed by Microsoft Corporation.</div>
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

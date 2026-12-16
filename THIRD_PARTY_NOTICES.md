@@ -30,4 +30,4 @@ SOFTWARE
 
 ## Non-Affiliation & Trademarks
 
-Doc2MD is an **independent, unofficial** web wrapper built on top of `markitdown`. It is not affiliated with, endorsed by, sponsored by, or an official service of Microsoft Corporation. All product names, logos, and trademarks remain the property of their respective owners.
+FiletoMD is an **independent, unofficial** web wrapper built on top of `markitdown`. It is not affiliated with, endorsed by, sponsored by, or an official service of Microsoft Corporation. All product names, logos, and trademarks remain the property of their respective owners.

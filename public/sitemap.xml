@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://filetomd.vercel.app</loc><priority>1.0</priority></url>
+  <url><loc>https://filetomd.vercel.app/pdf-to-markdown</loc><priority>0.8</priority></url>
+  <url><loc>https://filetomd.vercel.app/word-to-markdown</loc><priority>0.8</priority></url>
+  <url><loc>https://filetomd.vercel.app/excel-to-markdown</loc><priority>0.8</priority></url>
+  <url><loc>https://filetomd.vercel.app/html-to-markdown</loc><priority>0.8</priority></url>
+  <url><loc>https://filetomd.vercel.app/ppt-to-markdown</loc><priority>0.8</priority></url>
+</urlset>

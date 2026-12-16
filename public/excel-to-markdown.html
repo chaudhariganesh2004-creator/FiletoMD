@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Excel (XLSX) &amp; CSV to Markdown Table Converter | FiletoMD</title>
+  <meta name="description" content="Convert Excel spreadsheets (.xlsx, .xls) and CSV files into clean Markdown tables (.md) online for GitHub, Notion, docs, and AI prompts." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FiletoMD" />
+  <meta property="og:title" content="Excel (XLSX) &amp; CSV to Markdown Table Converter | FiletoMD" />
+  <meta property="og:description" content="Convert Excel spreadsheets (.xlsx, .xls) and CSV files into clean Markdown tables (.md) online for GitHub, Notion, docs, and AI prompts." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Excel (XLSX) &amp; CSV to Markdown Table Converter | FiletoMD" />
+  <meta name="twitter:description" content="Convert Excel spreadsheets (.xlsx, .xls) and CSV files into clean Markdown tables (.md) online for GitHub, Notion, docs, and AI prompts." />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "FiletoMD", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "description": "Convert Excel spreadsheets (.xlsx, .xls) and CSV files into clean Markdown tables (.md) online for GitHub, Notion, docs, and AI prompts.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://opensource.org/licenses/MIT"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does FiletoMD support both .xlsx and legacy .xls files?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Both modern .xlsx workbooks, legacy .xls files, and .csv files are supported."}}, {"@type": "Question", "name": "How are Excel tables formatted?", "acceptedAnswer": {"@type": "Answer", "text": "Spreadsheets are converted into clean Markdown pipe tables ready to paste into docs or prompts."}}, {"@type": "Question", "name": "Are financial or private sheets retained?", "acceptedAnswer": {"@type": "Answer", "text": "No. Files are deleted immediately in a finally block after generating your Markdown."}}]}]}</script>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">.MD</span>
+        <span>FiletoMD</span>
+      </a>
+      <span class="badge">Free Open-Source Utility • MIT</span>
+    </div>
+
+    <nav class="format-nav" aria-label="Supported converter formats">
+      <a class="format-link" href="/">All Files</a>
+      <a class="format-link" href="/pdf-to-markdown">PDF to MD</a>
+      <a class="format-link" href="/word-to-markdown">Word (DOCX) to MD</a>
+      <a class="format-link active" href="/excel-to-markdown">Excel / CSV to MD</a>
+      <a class="format-link" href="/html-to-markdown">HTML to MD</a>
+      <a class="format-link" href="/ppt-to-markdown">PowerPoint to MD</a>
+    </nav>
+
+    <header class="hero-head">
+      <h1>Free Excel &amp; CSV to Markdown Table Converter</h1>
+      <p class="subtitle">Turn .xlsx, .xls spreadsheets and .csv data files into clean GitHub-Flavored Markdown pipe tables.</p>
+    </header>
+
+    <section class="card">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload file to convert to Markdown">
+        <p class="drop-title">Drop an Excel (.xlsx/.xls) or CSV file here</p>
+        <p class="drop-hint">Optimized for .xlsx, .xls, .csv (also supports .pdf, .docx, .pptx, .json up to 4 MB)</p>
+        <input id="fileInput" type="file" accept=".xlsx,.xls,.csv,.pdf,.docx,.pptx,.html,.htm,.json,.xml,.txt,.md,.zip,.msg" hidden />
+      </div>
+
+      <div class="controls">
+        <span id="fileInfo" class="file-pill">No file selected</span>
+        <div class="btn-row">
+          <button id="convertBtn" type="button" class="primary" disabled>Convert to .md</button>
+        </div>
+      </div>
+      <div id="statusMsg" class="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <div class="output-head">
+        <div>
+          <h2 class="output-title">Converted Markdown Output</h2>
+          <div id="stats" class="stats">Waiting for file conversion...</div>
+        </div>
+        <div class="btn-row">
+          <button id="copyBtn" type="button" disabled>Copy Markdown</button>
+          <button id="downloadBtn" type="button" class="primary" disabled>Download .md</button>
+        </div>
+      </div>
+      <textarea id="mdOutput" readonly placeholder="Converted .md content will appear here..."></textarea>
+    </section>
+
+    <section class="seo-grid" aria-label="Key capabilities">
+      <article class="feature-card"><h2>Multi-Sheet Support</h2><p>Extracts Excel workbook sheets cleanly into readable Markdown sections and tables.</p></article>
+      <article class="feature-card"><h2>GFM Pipe Tables</h2><p>Generates standard | col | tables that render cleanly in GitHub, Notion, and Obsidian.</p></article>
+      <article class="feature-card"><h2>AI-Friendly Data</h2><p>Makes spreadsheet metrics easy for LLMs to parse accurately without XML bloat.</p></article>
+    </section>
+
+    <section class="card faq-section">
+      <h2>Frequently Asked Questions</h2>
+      <details class="faq-item"><summary>Does FiletoMD support both .xlsx and legacy .xls files?</summary><p>Yes. Both modern .xlsx workbooks, legacy .xls files, and .csv files are supported.</p></details>
+      <details class="faq-item"><summary>How are Excel tables formatted?</summary><p>Spreadsheets are converted into clean Markdown pipe tables ready to paste into docs or prompts.</p></details>
+      <details class="faq-item"><summary>Are financial or private sheets retained?</summary><p>No. Files are deleted immediately in a finally block after generating your Markdown.</p></details>
+    </section>
+
+    <footer>
+      <div><strong>Privacy:</strong> Uploaded files (max 4 MB) are converted transiently in ephemeral temp storage and deleted immediately after processing. No files are stored or logged.</div>
+      <div><strong>Attribution:</strong> FiletoMD is an independent, unofficial open-source tool powered by <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener noreferrer">microsoft/markitdown</a> (MIT License). Not affiliated with or endorsed by Microsoft Corporation.</div>
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Word (DOCX) to Markdown Converter Online Free | FiletoMD</title>
+  <meta name="description" content="Convert Microsoft Word (.docx) documents to clean GitHub-Flavored Markdown (.md). Preserve headings, lists, links, and tables instantly." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FiletoMD" />
+  <meta property="og:title" content="Word (DOCX) to Markdown Converter Online Free | FiletoMD" />
+  <meta property="og:description" content="Convert Microsoft Word (.docx) documents to clean GitHub-Flavored Markdown (.md). Preserve headings, lists, links, and tables instantly." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Word (DOCX) to Markdown Converter Online Free | FiletoMD" />
+  <meta name="twitter:description" content="Convert Microsoft Word (.docx) documents to clean GitHub-Flavored Markdown (.md). Preserve headings, lists, links, and tables instantly." />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "FiletoMD", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "description": "Convert Microsoft Word (.docx) documents to clean GitHub-Flavored Markdown (.md). Preserve headings, lists, links, and tables instantly.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://opensource.org/licenses/MIT"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I convert .docx files to GitHub-Flavored Markdown?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. FiletoMD extracts .docx headings, lists, links, and tables into standard Markdown."}}, {"@type": "Question", "name": "Do I need Microsoft Word installed?", "acceptedAnswer": {"@type": "Answer", "text": "No. Upload any .docx file from Windows, macOS, or Linux right in your browser."}}, {"@type": "Question", "name": "Is my Word document stored on a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every file is processed transiently and deleted immediately after conversion."}}]}]}</script>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">.MD</span>
+        <span>FiletoMD</span>
+      </a>
+      <span class="badge">Free Open-Source Utility • MIT</span>
+    </div>
+
+    <nav class="format-nav" aria-label="Supported converter formats">
+      <a class="format-link" href="/">All Files</a>
+      <a class="format-link" href="/pdf-to-markdown">PDF to MD</a>
+      <a class="format-link active" href="/word-to-markdown">Word (DOCX) to MD</a>
+      <a class="format-link" href="/excel-to-markdown">Excel / CSV to MD</a>
+      <a class="format-link" href="/html-to-markdown">HTML to MD</a>
+      <a class="format-link" href="/ppt-to-markdown">PowerPoint to MD</a>
+    </nav>
+
+    <header class="hero-head">
+      <h1>Free Word (DOCX) to Markdown Converter</h1>
+      <p class="subtitle">Turn .docx Word documents into clean Markdown (.md) with headings, lists, emphasis, and tables preserved.</p>
+    </header>
+
+    <section class="card">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload file to convert to Markdown">
+        <p class="drop-title">Drop a Word (.docx) document here or click to browse</p>
+        <p class="drop-hint">Optimized for .docx (also supports .pdf, .pptx, .xlsx, .html, .csv up to 4 MB)</p>
+        <input id="fileInput" type="file" accept=".docx,.pdf,.pptx,.xlsx,.xls,.html,.htm,.csv,.json,.xml,.txt,.md,.zip,.msg" hidden />
+      </div>
+
+      <div class="controls">
+        <span id="fileInfo" class="file-pill">No file selected</span>
+        <div class="btn-row">
+          <button id="convertBtn" type="button" class="primary" disabled>Convert to .md</button>
+        </div>
+      </div>
+      <div id="statusMsg" class="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <div class="output-head">
+        <div>
+          <h2 class="output-title">Converted Markdown Output</h2>
+          <div id="stats" class="stats">Waiting for file conversion...</div>
+        </div>
+        <div class="btn-row">
+          <button id="copyBtn" type="button" disabled>Copy Markdown</button>
+          <button id="downloadBtn" type="button" class="primary" disabled>Download .md</button>
+        </div>
+      </div>
+      <textarea id="mdOutput" readonly placeholder="Converted .md content will appear here..."></textarea>
+    </section>
+
+    <section class="seo-grid" aria-label="Key capabilities">
+      <article class="feature-card"><h2>Clean Heading Hierarchy</h2><p>Maps Word Heading 1-6 styles directly into standard Markdown # headings.</p></article>
+      <article class="feature-card"><h2>Tables &amp; Lists</h2><p>Converts Word bulleted lists, numbered steps, and tables into clean Markdown syntax.</p></article>
+      <article class="feature-card"><h2>Obsidian &amp; GitHub Ready</h2><p>Download .md files ready for GitHub READMEs, static sites, Notion, or Obsidian vaults.</p></article>
+    </section>
+
+    <section class="card faq-section">
+      <h2>Frequently Asked Questions</h2>
+      <details class="faq-item"><summary>Can I convert .docx files to GitHub-Flavored Markdown?</summary><p>Yes. FiletoMD extracts .docx headings, lists, links, and tables into standard Markdown.</p></details>
+      <details class="faq-item"><summary>Do I need Microsoft Word installed?</summary><p>No. Upload any .docx file from Windows, macOS, or Linux right in your browser.</p></details>
+      <details class="faq-item"><summary>Is my Word document stored on a server?</summary><p>No. Every file is processed transiently and deleted immediately after conversion.</p></details>
+    </section>
+
+    <footer>
+      <div><strong>Privacy:</strong> Uploaded files (max 4 MB) are converted transiently in ephemeral temp storage and deleted immediately after processing. No files are stored or logged.</div>
+      <div><strong>Attribution:</strong> FiletoMD is an independent, unofficial open-source tool powered by <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener noreferrer">microsoft/markitdown</a> (MIT License). Not affiliated with or endorsed by Microsoft Corporation.</div>
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

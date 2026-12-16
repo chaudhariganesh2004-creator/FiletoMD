@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PowerPoint (PPTX) to Markdown Converter Online Free | FiletoMD</title>
+  <meta name="description" content="Convert PowerPoint (.pptx) slide decks into structured Markdown (.md) outlines, speaker notes, and tables for AI summarization and docs." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FiletoMD" />
+  <meta property="og:title" content="PowerPoint (PPTX) to Markdown Converter Online Free | FiletoMD" />
+  <meta property="og:description" content="Convert PowerPoint (.pptx) slide decks into structured Markdown (.md) outlines, speaker notes, and tables for AI summarization and docs." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="PowerPoint (PPTX) to Markdown Converter Online Free | FiletoMD" />
+  <meta name="twitter:description" content="Convert PowerPoint (.pptx) slide decks into structured Markdown (.md) outlines, speaker notes, and tables for AI summarization and docs." />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "FiletoMD", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "description": "Convert PowerPoint (.pptx) slide decks into structured Markdown (.md) outlines, speaker notes, and tables for AI summarization and docs.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://opensource.org/licenses/MIT"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does FiletoMD extract text from PowerPoint .pptx slides?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Slide headings, body bullets, tables, and notes are converted into readable Markdown."}}, {"@type": "Question", "name": "Can I paste the output into Notion or Obsidian?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The generated .md uses standard Markdown headings and lists compatible with Notion and Obsidian."}}, {"@type": "Question", "name": "Is there any account or usage fee?", "acceptedAnswer": {"@type": "Answer", "text": "No. FiletoMD is a free open-source web utility with no login required."}}]}]}</script>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">.MD</span>
+        <span>FiletoMD</span>
+      </a>
+      <span class="badge">Free Open-Source Utility • MIT</span>
+    </div>
+
+    <nav class="format-nav" aria-label="Supported converter formats">
+      <a class="format-link" href="/">All Files</a>
+      <a class="format-link" href="/pdf-to-markdown">PDF to MD</a>
+      <a class="format-link" href="/word-to-markdown">Word (DOCX) to MD</a>
+      <a class="format-link" href="/excel-to-markdown">Excel / CSV to MD</a>
+      <a class="format-link" href="/html-to-markdown">HTML to MD</a>
+      <a class="format-link active" href="/ppt-to-markdown">PowerPoint to MD</a>
+    </nav>
+
+    <header class="hero-head">
+      <h1>Free PowerPoint (PPTX) to Markdown Converter</h1>
+      <p class="subtitle">Extract slide titles, bullet points, tables, and presenter notes from .pptx decks into structured Markdown (.md).</p>
+    </header>
+
+    <section class="card">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload file to convert to Markdown">
+        <p class="drop-title">Drop a PowerPoint (.pptx) deck here or click to browse</p>
+        <p class="drop-hint">Optimized for .pptx (also supports .pdf, .docx, .xlsx, .html up to 4 MB)</p>
+        <input id="fileInput" type="file" accept=".pptx,.pdf,.docx,.xlsx,.xls,.html,.htm,.csv,.json,.xml,.txt,.md,.zip,.msg" hidden />
+      </div>
+
+      <div class="controls">
+        <span id="fileInfo" class="file-pill">No file selected</span>
+        <div class="btn-row">
+          <button id="convertBtn" type="button" class="primary" disabled>Convert to .md</button>
+        </div>
+      </div>
+      <div id="statusMsg" class="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <div class="output-head">
+        <div>
+          <h2 class="output-title">Converted Markdown Output</h2>
+          <div id="stats" class="stats">Waiting for file conversion...</div>
+        </div>
+        <div class="btn-row">
+          <button id="copyBtn" type="button" disabled>Copy Markdown</button>
+          <button id="downloadBtn" type="button" class="primary" disabled>Download .md</button>
+        </div>
+      </div>
+      <textarea id="mdOutput" readonly placeholder="Converted .md content will appear here..."></textarea>
+    </section>
+
+    <section class="seo-grid" aria-label="Key capabilities">
+      <article class="feature-card"><h2>Slide-by-Slide Outlines</h2><p>Preserves deck structure, slide headings, and nested bullet lists cleanly.</p></article>
+      <article class="feature-card"><h2>Built for Summarization</h2><p>Feed slide decks into ChatGPT or Claude as lightweight Markdown instead of heavy binary files.</p></article>
+      <article class="feature-card"><h2>One-Click Download</h2><p>Grab the complete deck outline as a clean .md file in seconds.</p></article>
+    </section>
+
+    <section class="card faq-section">
+      <h2>Frequently Asked Questions</h2>
+      <details class="faq-item"><summary>Does FiletoMD extract text from PowerPoint .pptx slides?</summary><p>Yes. Slide headings, body bullets, tables, and notes are converted into readable Markdown.</p></details>
+      <details class="faq-item"><summary>Can I paste the output into Notion or Obsidian?</summary><p>Yes. The generated .md uses standard Markdown headings and lists compatible with Notion and Obsidian.</p></details>
+      <details class="faq-item"><summary>Is there any account or usage fee?</summary><p>No. FiletoMD is a free open-source web utility with no login required.</p></details>
+    </section>
+
+    <footer>
+      <div><strong>Privacy:</strong> Uploaded files (max 4 MB) are converted transiently in ephemeral temp storage and deleted immediately after processing. No files are stored or logged.</div>
+      <div><strong>Attribution:</strong> FiletoMD is an independent, unofficial open-source tool powered by <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener noreferrer">microsoft/markitdown</a> (MIT License). Not affiliated with or endorsed by Microsoft Corporation.</div>
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

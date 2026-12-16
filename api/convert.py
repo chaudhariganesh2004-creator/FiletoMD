@@ -1,5 +1,5 @@
 """
-Vercel Python Serverless Function for Doc2MD (/api/convert).
+Vercel Python Serverless Function for FiletoMD (/api/convert).
 Converts uploaded documents into Markdown using Microsoft's MIT-licensed MarkItDown.
 """
 
@@ -122,7 +122,7 @@ class handler(BaseHTTPRequestHandler):
             200,
             {
                 "ok": True,
-                "service": "doc2md",
+                "service": "filetomd",
                 "maxUploadBytes": self.max_upload_bytes,
                 "supportedExtensions": sorted(ALLOWED_EXTENSIONS),
             },
