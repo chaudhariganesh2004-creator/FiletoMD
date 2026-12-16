@@ -21,8 +21,9 @@ An independent, lightweight web interface and serverless API for converting PDF,
 │   ├── robots.txt               # Crawler rules
 │   └── sitemap.xml              # Search engine sitemap
 ├── scripts/
-│   └── build_pages.py           # Generates SEO HTML routes & sitemap.xml
-├── app.py                       # Optional local server (http://127.0.0.1:8765)
+│   ├── build_pages.py           # Generates SEO HTML routes & sitemap.xml
+│   └── dev_server.py            # Optional local server (http://127.0.0.1:8765)
+├── pyproject.toml               # Explicit Vercel Python entrypoint (api.convert:handler)
 ├── requirements.txt             # Pinned MarkItDown document extras (no audio/ffmpeg/Azure)
 ├── vercel.json                  # cleanUrls, Python maxDuration: 60, bundle exclusions
 ├── LICENSE                      # MIT License
@@ -46,7 +47,7 @@ An independent, lightweight web interface and serverless API for converting PDF,
 ```bash
 pip install -r requirements.txt
 python scripts/build_pages.py
-python app.py --host 127.0.0.1 --port 8765
+python scripts/dev_server.py --host 127.0.0.1 --port 8765
 ```
 
 Then open `http://127.0.0.1:8765`.

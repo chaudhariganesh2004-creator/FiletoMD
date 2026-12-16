@@ -1,6 +1,6 @@
 """
-Vercel Python Serverless Function for FiletoMD (/api/convert).
-Converts uploaded documents into Markdown using Microsoft's MIT-licensed MarkItDown.
+Vercel Python Serverless Function for FiletoMD (entrypoint: api.convert:handler).
+Serves /api/convert and safely falls back to clean-URL static files in public/.
 """
 
 from __future__ import annotations
@@ -11,11 +11,13 @@ import os
 from pathlib import Path
 import re
 import tempfile
-from urllib.parse import unquote
+from urllib.parse import unquote, urlparse
 
 from markitdown import MarkItDown
 
 MAX_UPLOAD_BYTES = 4 * 1024 * 1024  # 4 MB safe margin under Vercel's 4.5 MB payload cap
+PUBLIC_DIR = (Path(__file__).resolve().parent.parent / "public").resolve()
+
 ALLOWED_EXTENSIONS = {
     ".pdf",
     ".docx",
@@ -33,6 +35,14 @@ ALLOWED_EXTENSIONS = {
     ".msg",
 }
 
+CONTENT_TYPES = {
+    ".html": "text/html; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".js": "application/javascript; charset=utf-8",
+    ".txt": "text/plain; charset=utf-8",
+    ".xml": "application/xml; charset=utf-8",
+}
+
 _CONVERTER: MarkItDown | None = None
 
 
@@ -42,6 +52,23 @@ def get_converter() -> MarkItDown:
     if _CONVERTER is None:
         _CONVERTER = MarkItDown()
     return _CONVERTER
+
+
+def resolve_public_file(req_path: str) -> Path | None:
+    """Safely resolve clean URLs and static assets inside public/."""
+    clean_path = urlparse(req_path).path.lstrip("/")
+    if not clean_path:
+        clean_path = "index.html"
+
+    candidates = [PUBLIC_DIR / clean_path]
+    if "." not in Path(clean_path).name:
+        candidates.append(PUBLIC_DIR / f"{clean_path}.html")
+
+    for candidate in candidates:
+        resolved = candidate.resolve()
+        if resolved.is_relative_to(PUBLIC_DIR) and resolved.is_file():
+            return resolved
+    return None
 
 
 def sanitize_filename(raw_name: str) -> tuple[str, str, str]:
@@ -100,35 +127,54 @@ def convert_file_bytes(
 
 
 class handler(BaseHTTPRequestHandler):
-    """Vercel-compatible BaseHTTPRequestHandler for /api/convert."""
+    """Vercel-compatible BaseHTTPRequestHandler for FiletoMD."""
 
     max_upload_bytes = MAX_UPLOAD_BYTES
 
-    def _send_json(self, status: int, payload: dict[str, object]) -> None:
-        encoded = json.dumps(payload).encode("utf-8")
+    def _send_bytes(self, status: int, content_type: str, body: bytes, *, no_store: bool = False) -> None:
         self.send_response(status)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(encoded)))
-        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
         self.send_header("X-Content-Type-Options", "nosniff")
+        if no_store:
+            self.send_header("Cache-Control", "no-store")
         if status >= 400:
             self.send_header("Connection", "close")
             self.close_connection = True
         self.end_headers()
-        self.wfile.write(encoded)
+        self.wfile.write(body)
+
+    def _send_json(self, status: int, payload: dict[str, object]) -> None:
+        encoded = json.dumps(payload).encode("utf-8")
+        self._send_bytes(status, "application/json; charset=utf-8", encoded, no_store=True)
 
     def do_GET(self) -> None:
-        self._send_json(
-            200,
-            {
-                "ok": True,
-                "service": "filetomd",
-                "maxUploadBytes": self.max_upload_bytes,
-                "supportedExtensions": sorted(ALLOWED_EXTENSIONS),
-            },
-        )
+        req_path = urlparse(self.path).path
+        if req_path == "/api/convert":
+            self._send_json(
+                200,
+                {
+                    "ok": True,
+                    "service": "filetomd",
+                    "maxUploadBytes": self.max_upload_bytes,
+                    "supportedExtensions": sorted(ALLOWED_EXTENSIONS),
+                },
+            )
+            return
+
+        target = resolve_public_file(req_path)
+        if target is None:
+            self._send_json(404, {"ok": False, "error": "Not found"})
+            return
+
+        ctype = CONTENT_TYPES.get(target.suffix.lower(), "application/octet-stream")
+        self._send_bytes(200, ctype, target.read_bytes())
 
     def do_POST(self) -> None:
+        if urlparse(self.path).path != "/api/convert":
+            self._send_json(404, {"ok": False, "error": "Not found"})
+            return
+
         raw_len = self.headers.get("Content-Length", "").strip()
         if not raw_len.isdigit():
             self._send_json(400, {"ok": False, "error": "Missing or invalid Content-Length."})
