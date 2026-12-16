@@ -4,90 +4,269 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>HTML to Markdown Converter Online Free | FiletoMD</title>
-  <meta name="description" content="Convert HTML pages and snippets (.html, .htm) into clean Markdown (.md). Strip boilerplate tags while keeping headings, links, code, and lists." />
+  <meta name="description" content="Convert HTML pages (.html, .htm) into crisp Markdown (.md). Strip boilerplate tags while preserving semantic headings, anchor links, lists, and code." />
   <meta name="robots" content="index, follow" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="FiletoMD" />
   <meta property="og:title" content="HTML to Markdown Converter Online Free | FiletoMD" />
-  <meta property="og:description" content="Convert HTML pages and snippets (.html, .htm) into clean Markdown (.md). Strip boilerplate tags while keeping headings, links, code, and lists." />
+  <meta property="og:description" content="Convert HTML pages (.html, .htm) into crisp Markdown (.md). Strip boilerplate tags while preserving semantic headings, anchor links, lists, and code." />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="HTML to Markdown Converter Online Free | FiletoMD" />
-  <meta name="twitter:description" content="Convert HTML pages and snippets (.html, .htm) into clean Markdown (.md). Strip boilerplate tags while keeping headings, links, code, and lists." />
+  <meta name="twitter:description" content="Convert HTML pages (.html, .htm) into crisp Markdown (.md). Strip boilerplate tags while preserving semantic headings, anchor links, lists, and code." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300543f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='13' fill='%23c5e000'%3E.MD%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="/styles.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "FiletoMD", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "description": "Convert HTML pages and snippets (.html, .htm) into clean Markdown (.md). Strip boilerplate tags while keeping headings, links, code, and lists.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://opensource.org/licenses/MIT"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does HTML to Markdown preserve links and headings?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Semantic headings, paragraphs, lists, and anchor links map cleanly to Markdown syntax."}}, {"@type": "Question", "name": "Can I convert XML or JSON files too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. FiletoMD supports .html, .htm, .xml, .json, and text documents under the same 4 MB limit."}}, {"@type": "Question", "name": "Why upload HTML files instead of pasting URLs?", "acceptedAnswer": {"@type": "Answer", "text": "Uploading files directly avoids SSRF/crawler blocks and ensures exact source parity."}}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "FiletoMD", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "description": "Convert HTML pages (.html, .htm) into crisp Markdown (.md). Strip boilerplate tags while preserving semantic headings, anchor links, lists, and code.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://opensource.org/licenses/MIT"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does HTML to Markdown keep headings and links intact?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Semantic headings, paragraphs, lists, and anchor links map cleanly into Markdown."}}, {"@type": "Question", "name": "Can I test HTML conversion immediately?", "acceptedAnswer": {"@type": "Answer", "text": "Click the Release HTML sample preset in the workbench to watch a live HTML-to-Markdown conversion."}}, {"@type": "Question", "name": "Why convert uploaded HTML files instead of scraping URLs?", "acceptedAnswer": {"@type": "Answer", "text": "Uploading saved HTML files guarantees deterministic parsing and eliminates remote SSRF risk."}}]}]}</script>
 </head>
 <body>
-  <main class="wrap">
-    <div class="topbar">
-      <a class="brand" href="/">
-        <span class="brand-mark">.MD</span>
-        <span>FiletoMD</span>
-      </a>
-      <span class="badge">Free Open-Source Utility • MIT</span>
+  <div class="hero-shell">
+    <div class="container nav-wrap">
+      <header class="topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark">.MD</span>
+          <span>FiletoMD</span>
+        </a>
+        <nav class="nav-links" aria-label="FiletoMD portal routes">
+          <a class="nav-link" href="/">All Files</a>
+          <a class="nav-link" href="/pdf-to-markdown">PDF</a>
+          <a class="nav-link" href="/word-to-markdown">Word</a>
+          <a class="nav-link" href="/excel-to-markdown">Excel</a>
+          <a class="nav-link active" href="/html-to-markdown">HTML</a>
+          <a class="nav-link" href="/ppt-to-markdown">PowerPoint</a>
+          <a class="nav-link" href="/api-docs">API Docs</a>
+        </nav>
+        <div class="nav-meta">
+          <a class="nav-gh" href="https://github.com/chaudhariganesh2004-creator/FiletoMD" target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            <span>MIT Source</span>
+          </a>
+        </div>
+      </header>
     </div>
 
-    <nav class="format-nav" aria-label="Supported converter formats">
-      <a class="format-link" href="/">All Files</a>
-      <a class="format-link" href="/pdf-to-markdown">PDF to MD</a>
-      <a class="format-link" href="/word-to-markdown">Word (DOCX) to MD</a>
-      <a class="format-link" href="/excel-to-markdown">Excel / CSV to MD</a>
-      <a class="format-link active" href="/html-to-markdown">HTML to MD</a>
-      <a class="format-link" href="/ppt-to-markdown">PowerPoint to MD</a>
-    </nav>
-
-    <header class="hero-head">
-      <h1>Free HTML to Markdown Converter</h1>
-      <p class="subtitle">Convert saved .html and .htm web pages into crisp Markdown (.md) without noisy tags or inline scripts.</p>
-    </header>
-
-    <section class="card">
-      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload file to convert to Markdown">
-        <p class="drop-title">Drop an HTML (.html / .htm) file here or click to browse</p>
-        <p class="drop-hint">Optimized for .html, .htm (also supports .pdf, .docx, .xml, .json up to 4 MB)</p>
-        <input id="fileInput" type="file" accept=".html,.htm,.pdf,.docx,.pptx,.xlsx,.xls,.csv,.json,.xml,.txt,.md,.zip,.msg" hidden />
-      </div>
-
-      <div class="controls">
-        <span id="fileInfo" class="file-pill">No file selected</span>
-        <div class="btn-row">
-          <button id="convertBtn" type="button" class="primary" disabled>Convert to .md</button>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1>Convert HTML markup into clean Markdown.</h1>
+        <p class="hero-lead">Turn saved .html and .htm web pages into lightweight Markdown (.md) ready for Astro, Next.js MDX, Hugo, Jekyll, and documentation repositories.</p>
+        <ul class="hero-specs">
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16.5 5.5L8 14l-4.5-4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Converts semantic tags into Markdown headings, links, and lists</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16.5 5.5L8 14l-4.5-4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Strips noisy wrapper markup and boilerplate containers cleanly</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16.5 5.5L8 14l-4.5-4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Direct file upload prevents SSRF issues and crawler blocks</span></li>
+        </ul>
+        <div class="format-pills" aria-label="Quick format links">
+          <a class="format-pill" href="/pdf-to-markdown">.pdf</a>
+          <a class="format-pill" href="/word-to-markdown">.docx</a>
+          <a class="format-pill" href="/excel-to-markdown">.xlsx / .csv</a>
+          <a class="format-pill" href="/ppt-to-markdown">.pptx</a>
+          <a class="format-pill" href="/html-to-markdown">.html / .xml</a>
+          <a class="format-pill" href="/api-docs">POST /api/convert</a>
         </div>
       </div>
-      <div id="statusMsg" class="status" role="status" aria-live="polite"></div>
-    </section>
 
-    <section class="card">
-      <div class="output-head">
-        <div>
-          <h2 class="output-title">Converted Markdown Output</h2>
-          <div id="stats" class="stats">Waiting for file conversion...</div>
+      <section class="workbench" aria-label="File to Markdown Converter Workbench">
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload file to convert to Markdown">
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 16V4m0 0-4 4m4-4 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <p class="drop-title">Drop an HTML (.html / .htm) file here or click to browse</p>
+          <p class="drop-hint">Focused on .html, .htm (also accepts .xml, .json, .pdf, .docx up to 4 MB)</p>
+          <input id="fileInput" type="file" accept=".html,.htm,.pdf,.docx,.pptx,.xlsx,.xls,.csv,.json,.xml,.txt,.md,.zip,.msg" hidden />
         </div>
-        <div class="btn-row">
-          <button id="copyBtn" type="button" disabled>Copy Markdown</button>
-          <button id="downloadBtn" type="button" class="primary" disabled>Download .md</button>
+
+        <div class="wb-bar">
+          <div class="sample-row">
+            <span class="sample-label">Try sample:</span>
+            <button type="button" class="btn subtle" data-sample="csv">Revenue CSV</button>
+            <button type="button" class="btn subtle" data-sample="html">Release HTML</button>
+          </div>
+          <button id="convertBtn" type="button" class="btn primary" disabled>Convert to .md</button>
+        </div>
+
+        <div id="statusBanner" class="status-banner" role="status" aria-live="polite">
+          <span id="statusMsg">Drop a file or pick a sample above to convert.</span>
+          <span id="fileInfo" class="file-pill">No file</span>
+        </div>
+
+        <div class="output-panel">
+          <div class="output-toolbar">
+            <div class="seg-group" role="tablist" aria-label="Markdown output mode">
+              <button id="viewRawBtn" type="button" class="seg-btn active">Raw Markdown</button>
+              <button id="viewPreviewBtn" type="button" class="seg-btn">Rendered Preview</button>
+            </div>
+            <span id="stats" class="stats-mono">Ready</span>
+            <div class="sample-row">
+              <button id="copyBtn" type="button" class="btn subtle" disabled>Copy</button>
+              <button id="downloadBtn" type="button" class="btn primary" disabled>Download .md</button>
+            </div>
+          </div>
+          <textarea id="mdOutput" class="md-raw" readonly aria-label="Converted Markdown output" placeholder="# Converted Markdown will appear here..."></textarea>
+          <div id="mdPreview" class="md-preview hidden" aria-label="Rendered Markdown preview"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <main>
+    <section class="section-band" id="how-it-works">
+  <div class="container">
+    <div class="section-head">
+      <h2>Built for deterministic, zero-retention file parsing.</h2>
+      <p>Follow the four-stage stateless pipeline from raw upload to clean Markdown without storing user files.</p>
+    </div>
+    <div class="pipeline-shell">
+      <div class="pipeline-tabs" role="tablist" aria-label="Conversion pipeline stages">
+        <button type="button" role="tab" aria-selected="true" data-pipe="ingest" class="pipe-tab active"><span class="pipe-step">STEP 01</span><span class="pipe-name">Validate &amp; Sanitize</span></button>
+        <button type="button" role="tab" aria-selected="false" data-pipe="parse" class="pipe-tab"><span class="pipe-step">STEP 02</span><span class="pipe-name">MarkItDown Engine</span></button>
+        <button type="button" role="tab" aria-selected="false" data-pipe="diff" class="pipe-tab"><span class="pipe-step">STEP 03</span><span class="pipe-name">Before vs. After</span></button>
+        <button type="button" role="tab" aria-selected="false" data-pipe="scrub" class="pipe-tab"><span class="pipe-step">STEP 04</span><span class="pipe-name">Zero Retention</span></button>
+      </div>
+      <div data-pipe-panel="ingest" class="pipeline-stage"><div class="pipe-copy"><h3>Edge-safe intake before parsing</h3><p>Every upload is checked against a strict 4.0 MB payload cap (safely under Vercel&#x27;s 4.5 MB ceiling), stripped of any directory path components via Path.name, and matched against a 14-extension allowlist.</p><a class="btn" href="/api-docs">Read API &amp; Security Specs</a></div><div class="pipe-code"><pre><code>REQUEST HEADERS
+POST /api/convert
+X-Filename: ../../reports/Q4-Invoice.pdf
+Content-Length: 412800  (&lt;= 4,194,304 bytes OK)
+
+SANITIZED
+safe_name -&gt; &quot;Q4-Invoice.pdf&quot;
+suffix    -&gt; &quot;.pdf&quot; (allowlisted)</code></pre></div></div>
+      <div data-pipe-panel="parse" class="pipeline-stage hidden"><div class="pipe-copy"><h3>Format-aware extraction in /tmp</h3><p>The verified buffer is written to an isolated tempfile and routed through Microsoft&#x27;s MIT-licensed MarkItDown parser (pdfminer.six, mammoth, openpyxl, python-pptx, beautifulsoup4).</p><a class="btn" href="/api-docs">Read API &amp; Security Specs</a></div><div class="pipe-code"><pre><code>RUNTIME PIPELINE
+tmp_path = tempfile.NamedTemporaryFile(suffix=&#x27;.pdf&#x27;)
+markdown = MarkItDown().convert(tmp_path).text_content
+
+PARSERS BUNDLED
+.pdf  -&gt; pdfminer.six / pdfplumber
+.docx -&gt; mammoth + lxml
+.xlsx -&gt; openpyxl + pandas
+.pptx -&gt; python-pptx</code></pre></div></div>
+      <div data-pipe-panel="diff" class="pipeline-stage hidden"><div class="pipe-copy"><h3>Strip markup noise for AI &amp; docs</h3><p>Heavy PDF layout streams and Office XML tags bloat LLM context windows. FiletoMD emits compact GitHub-Flavored Markdown with headings, pipe tables, and lists intact.</p><a class="btn" href="/api-docs">Read API &amp; Security Specs</a></div><div class="pipe-code"><pre><code>BEFORE (HTML / Office XML clutter)
+&lt;table class=&quot;MsoTableGrid&quot;&gt;&lt;tr&gt;&lt;td width=&quot;210&quot;&gt;&lt;p&gt;
+  &lt;span style=&quot;font-size:11pt&quot;&gt;Q4 Revenue&lt;/span&gt;
+&lt;/p&gt;&lt;/td&gt;&lt;td&gt;$198,500&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+
+AFTER (FiletoMD Output)
+| Metric | Value |
+| --- | --- |
+| Q4 Revenue | $198,500 |</code></pre></div></div>
+      <div data-pipe-panel="scrub" class="pipeline-stage hidden"><div class="pipe-copy"><h3>Immediate temp file cleanup</h3><p>Conversion responses include Cache-Control: no-store and X-Content-Type-Options: nosniff, while the finally block deletes the temporary file immediately before returning JSON.</p><a class="btn" href="/api-docs">Read API &amp; Security Specs</a></div><div class="pipe-code"><pre><code>RESPONSE &amp; CLEANUP
+finally:
+    if tmp_path and os.path.exists(tmp_path):
+        os.remove(tmp_path)
+
+HTTP/1.1 200 OK
+Cache-Control: no-store
+X-Content-Type-Options: nosniff</code></pre></div></div>
+    </div>
+  </div>
+</section>
+<section class="section-band alt" id="formats">
+  <div class="container">
+    <div class="section-head">
+      <h2>Inspect supported parsers by document type.</h2>
+      <p>Each format uses a specialized open-source Python parser bundled under permissive MIT and BSD licenses.</p>
+    </div>
+    <div class="matrix-grid">
+      <div class="matrix-list" role="tablist" aria-label="Document format specifications">
+        <button type="button" role="tab" aria-selected="false" data-format="pdf" class="matrix-btn"><span>PDF Documents</span><span class="matrix-ext">.pdf</span></button>
+        <button type="button" role="tab" aria-selected="false" data-format="docx" class="matrix-btn"><span>Microsoft Word</span><span class="matrix-ext">.docx</span></button>
+        <button type="button" role="tab" aria-selected="false" data-format="xlsx" class="matrix-btn"><span>Excel &amp; CSV</span><span class="matrix-ext">.xlsx / .xls / .csv</span></button>
+        <button type="button" role="tab" aria-selected="false" data-format="pptx" class="matrix-btn"><span>PowerPoint Decks</span><span class="matrix-ext">.pptx</span></button>
+        <button type="button" role="tab" aria-selected="true" data-format="html" class="matrix-btn active"><span>Web &amp; Data Markup</span><span class="matrix-ext">.html / .htm / .xml / .json</span></button>
+        <button type="button" role="tab" aria-selected="false" data-format="archive" class="matrix-btn"><span>Archives &amp; Outlook</span><span class="matrix-ext">.zip / .msg</span></button>
+      </div>
+      <div>
+        <article data-format-panel="pdf" class="matrix-detail hidden"><h3>PDF Documents (.pdf)</h3><p>Dedicated converter tuned for clean Markdown extraction and low token overhead.</p><table class="spec-table"><tr><th>Parser Engine</th><td><code>pdfminer.six + pdfplumber</code></td></tr><tr><th>Preserved Output</th><td>Reading order, paragraphs, headings, extracted text</td></tr><tr><th>Best Used For</th><td>ChatGPT, Claude, RAG chunkers, research notes</td></tr><tr><th>Max Payload</th><td>4.0 MB (stateless /tmp)</td></tr></table><a class="btn primary" href="/pdf-to-markdown">Open PDF Documents Converter</a></article>
+        <article data-format-panel="docx" class="matrix-detail hidden"><h3>Microsoft Word (.docx)</h3><p>Dedicated converter tuned for clean Markdown extraction and low token overhead.</p><table class="spec-table"><tr><th>Parser Engine</th><td><code>mammoth + lxml</code></td></tr><tr><th>Preserved Output</th><td>Heading 1-6 hierarchy, bold/italic, lists, links, tables</td></tr><tr><th>Best Used For</th><td>GitHub READMEs, Notion, Obsidian, static docs</td></tr><tr><th>Max Payload</th><td>4.0 MB (stateless /tmp)</td></tr></table><a class="btn primary" href="/word-to-markdown">Open Microsoft Word Converter</a></article>
+        <article data-format-panel="xlsx" class="matrix-detail hidden"><h3>Excel &amp; CSV (.xlsx / .xls / .csv)</h3><p>Dedicated converter tuned for clean Markdown extraction and low token overhead.</p><table class="spec-table"><tr><th>Parser Engine</th><td><code>openpyxl + xlrd + pandas</code></td></tr><tr><th>Preserved Output</th><td>Workbook sheets, header rows, GFM pipe tables</td></tr><tr><th>Best Used For</th><td>Data summaries, AI analysis, GitHub PR tables</td></tr><tr><th>Max Payload</th><td>4.0 MB (stateless /tmp)</td></tr></table><a class="btn primary" href="/excel-to-markdown">Open Excel &amp; CSV Converter</a></article>
+        <article data-format-panel="pptx" class="matrix-detail hidden"><h3>PowerPoint Decks (.pptx)</h3><p>Dedicated converter tuned for clean Markdown extraction and low token overhead.</p><table class="spec-table"><tr><th>Parser Engine</th><td><code>python-pptx</code></td></tr><tr><th>Preserved Output</th><td>Slide titles, bullet hierarchies, tables, speaker notes</td></tr><tr><th>Best Used For</th><td>Meeting recaps, executive summaries, LLM prompts</td></tr><tr><th>Max Payload</th><td>4.0 MB (stateless /tmp)</td></tr></table><a class="btn primary" href="/ppt-to-markdown">Open PowerPoint Decks Converter</a></article>
+        <article data-format-panel="html" class="matrix-detail"><h3>Web &amp; Data Markup (.html / .htm / .xml / .json)</h3><p>Dedicated converter tuned for clean Markdown extraction and low token overhead.</p><table class="spec-table"><tr><th>Parser Engine</th><td><code>beautifulsoup4 + markdownify + defusedxml</code></td></tr><tr><th>Preserved Output</th><td>Headings, anchor links, lists, code blocks, structured nodes</td></tr><tr><th>Best Used For</th><td>Hugo, Astro, Next.js MDX, legacy doc migrations</td></tr><tr><th>Max Payload</th><td>4.0 MB (stateless /tmp)</td></tr></table><a class="btn primary" href="/html-to-markdown">Open Web &amp; Data Markup Converter</a></article>
+        <article data-format-panel="archive" class="matrix-detail hidden"><h3>Archives &amp; Outlook (.zip / .msg)</h3><p>Dedicated converter tuned for clean Markdown extraction and low token overhead.</p><table class="spec-table"><tr><th>Parser Engine</th><td><code>markitdown + olefile</code></td></tr><tr><th>Preserved Output</th><td>Archive member extraction and email subject/body headers</td></tr><tr><th>Best Used For</th><td>Support ticket ingestion and batch doc inspection</td></tr><tr><th>Max Payload</th><td>4.0 MB (stateless /tmp)</td></tr></table><a class="btn primary" href="/">Open Archives &amp; Outlook Converter</a></article>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section-band" id="api">
+  <div class="container">
+    <div class="section-head">
+      <h2>Automate conversions with one HTTP endpoint.</h2>
+      <p>Send raw file bytes directly to /api/convert with an X-Filename header. No API key or SDK boilerplate needed for self-hosted deployments.</p>
+    </div>
+    <div class="api-grid">
+      <div class="code-card">
+        <div class="code-card-head"><span>cURL</span><button type="button" class="btn subtle" data-copy-target="snippet-curl">Copy</button></div>
+        <pre><code id="snippet-curl">curl -X POST https://your-domain.vercel.app/api/convert \
+  -H &quot;Content-Type: application/octet-stream&quot; \
+  -H &quot;X-Filename: Q4-Report.pdf&quot; \
+  --data-binary @Q4-Report.pdf</code></pre>
+      </div>
+      <div class="code-card">
+        <div class="code-card-head"><span>Python (requests)</span><button type="button" class="btn subtle" data-copy-target="snippet-py">Copy</button></div>
+        <pre><code id="snippet-py">import requests
+
+with open(&quot;Q4-Report.pdf&quot;, &quot;rb&quot;) as f:
+    res = requests.post(
+        &quot;https://your-domain.vercel.app/api/convert&quot;,
+        headers={&quot;X-Filename&quot;: &quot;Q4-Report.pdf&quot;},
+        data=f.read(),
+        timeout=60,
+    )
+print(res.json()[&quot;markdown&quot;])</code></pre>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+    <section class="section-band alt" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Frequently asked questions</h2>
+          <p>Technical limits, retention guarantees, and open-source licensing details.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item"><summary>Does HTML to Markdown keep headings and links intact?</summary><p>Yes. Semantic headings, paragraphs, lists, and anchor links map cleanly into Markdown.</p></details>
+        <details class="faq-item"><summary>Can I test HTML conversion immediately?</summary><p>Click the Release HTML sample preset in the workbench to watch a live HTML-to-Markdown conversion.</p></details>
+        <details class="faq-item"><summary>Why convert uploaded HTML files instead of scraping URLs?</summary><p>Uploading saved HTML files guarantees deterministic parsing and eliminates remote SSRF risk.</p></details>
         </div>
       </div>
-      <textarea id="mdOutput" readonly placeholder="Converted .md content will appear here..."></textarea>
     </section>
-
-    <section class="seo-grid" aria-label="Key capabilities">
-      <article class="feature-card"><h2>Boilerplate Removal</h2><p>Converts semantic HTML tags into clean Markdown headings, links, and code blocks.</p></article>
-      <article class="feature-card"><h2>Static Site Migration</h2><p>Ideal for migrating legacy HTML pages into Hugo, Next.js MDX, Astro, or Jekyll.</p></article>
-      <article class="feature-card"><h2>Fast &amp; Private</h2><p>Upload an HTML file, inspect the .md preview immediately, and export with zero sign-up.</p></article>
-    </section>
-
-    <section class="card faq-section">
-      <h2>Frequently Asked Questions</h2>
-      <details class="faq-item"><summary>Does HTML to Markdown preserve links and headings?</summary><p>Yes. Semantic headings, paragraphs, lists, and anchor links map cleanly to Markdown syntax.</p></details>
-      <details class="faq-item"><summary>Can I convert XML or JSON files too?</summary><p>Yes. FiletoMD supports .html, .htm, .xml, .json, and text documents under the same 4 MB limit.</p></details>
-      <details class="faq-item"><summary>Why upload HTML files instead of pasting URLs?</summary><p>Uploading files directly avoids SSRF/crawler blocks and ensures exact source parity.</p></details>
-    </section>
-
-    <footer>
-      <div><strong>Privacy:</strong> Uploaded files (max 4 MB) are converted transiently in ephemeral temp storage and deleted immediately after processing. No files are stored or logged.</div>
-      <div><strong>Attribution:</strong> FiletoMD is an independent, unofficial open-source tool powered by <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener noreferrer">microsoft/markitdown</a> (MIT License). Not affiliated with or endorsed by Microsoft Corporation.</div>
-    </footer>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>FiletoMD</h3>
+          <p style="margin:0;font-size:13px;line-height:1.6;max-width:40ch">
+            Stateless file-to-Markdown workspace built for developers, writers, and AI engineers. Runs on ephemeral /tmp storage with zero database persistence.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h3>Converters</h3>
+          <ul>
+            <li><a href="/pdf-to-markdown">PDF to Markdown</a></li>
+            <li><a href="/word-to-markdown">Word (DOCX) to Markdown</a></li>
+            <li><a href="/excel-to-markdown">Excel &amp; CSV to Markdown</a></li>
+            <li><a href="/html-to-markdown">HTML to Markdown</a></li>
+            <li><a href="/ppt-to-markdown">PowerPoint to Markdown</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Developers &amp; License</h3>
+          <ul>
+            <li><a href="/api-docs">API Reference (/api/convert)</a></li>
+            <li><a href="https://github.com/chaudhariganesh2004-creator/FiletoMD" target="_blank" rel="noopener noreferrer">GitHub Repository (MIT)</a></li>
+            <li><a href="https://github.com/chaudhariganesh2004-creator/FiletoMD/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer">Third-Party Notices</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <div><strong>Privacy:</strong> Uploaded files (max 4.0 MB) are converted transiently and deleted immediately inside a <code>finally</code> block. Nothing is retained or logged.</div>
+        <div><strong>Attribution:</strong> FiletoMD is an independent, unofficial open-source web utility powered by <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener noreferrer">microsoft/markitdown</a> (MIT License). Not affiliated with, endorsed by, or operated by Microsoft Corporation.</div>
+      </div>
+    </div>
+  </footer>
+
   <script src="/app.js"></script>
 </body>
 </html>

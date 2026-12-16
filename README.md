@@ -16,8 +16,9 @@ An independent, lightweight web interface and serverless API for converting PDF,
 │   ├── excel-to-markdown.html   # /excel-to-markdown
 │   ├── html-to-markdown.html    # /html-to-markdown
 │   ├── ppt-to-markdown.html     # /ppt-to-markdown
-│   ├── styles.css               # Shared UI stylesheet
-│   ├── app.js                   # Shared upload/copy/download logic
+│   ├── api-docs.html            # /api-docs (HTTP endpoint reference)
+│   ├── styles.css               # Unified editorial design system & responsive layout
+│   ├── app.js                   # Workbench, live Markdown preview, pipeline & matrix UI
 │   ├── robots.txt               # Crawler rules
 │   └── sitemap.xml              # Search engine sitemap
 ├── scripts/
