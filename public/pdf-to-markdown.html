@@ -71,8 +71,8 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 16V4m0 0-4 4m4-4 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
           <p class="drop-title">Drop a PDF document here or click to browse</p>
-          <p class="drop-hint">Focused on .pdf (also accepts .docx, .pptx, .xlsx, .html, .csv up to 4 MB)</p>
-          <input id="fileInput" type="file" accept=".pdf,.docx,.pptx,.xlsx,.xls,.html,.htm,.csv,.json,.xml,.txt,.md,.zip,.msg" hidden />
+          <p class="drop-hint">Focused on .pdf (also accepts .docx, .pptx, .xlsx, .html, .csv) • <strong id="limitHint">Batch up to 10 files</strong></p>
+          <input id="fileInput" type="file" accept=".pdf,.docx,.pptx,.xlsx,.xls,.html,.htm,.csv,.json,.xml,.txt,.md,.zip,.msg" multiple hidden />
         </div>
 
         <div class="wb-bar">
@@ -85,8 +85,16 @@
         </div>
 
         <div id="statusBanner" class="status-banner" role="status" aria-live="polite">
-          <span id="statusMsg">Drop a file or pick a sample above to convert.</span>
+          <span id="statusMsg">Drop one or more files, or pick a sample above.</span>
           <span id="fileInfo" class="file-pill">No file</span>
+        </div>
+
+        <div id="queuePanel" class="queue-panel hidden" aria-label="Batch conversion queue">
+          <div class="queue-head">
+            <span id="queueSummary">Batch queue (0/0)</span>
+            <button id="downloadAllBtn" type="button" class="btn subtle" disabled>Download Combined (.md)</button>
+          </div>
+          <div id="queueItems" class="queue-items"></div>
         </div>
 
         <div class="output-panel">
@@ -101,8 +109,19 @@
               <button id="downloadBtn" type="button" class="btn primary" disabled>Download .md</button>
             </div>
           </div>
+          <div class="cleaners-bar" aria-label="Markdown output enhancers">
+            <div class="cleaners-group">
+              <button type="button" class="chip-toggle" data-cleaner="cleanSpacing" aria-pressed="false">Clean Spacing</button>
+              <button type="button" class="chip-toggle" data-cleaner="frontmatter" aria-pressed="false">YAML Frontmatter</button>
+              <button type="button" class="chip-toggle" data-cleaner="aiPrompt" aria-pressed="false">AI Prompt Wrap</button>
+            </div>
+          </div>
           <textarea id="mdOutput" class="md-raw" readonly aria-label="Converted Markdown output" placeholder="# Converted Markdown will appear here..."></textarea>
           <div id="mdPreview" class="md-preview hidden" aria-label="Rendered Markdown preview"></div>
+          <div class="rag-strip" aria-label="LLM token and RAG chunk estimates">
+            <span id="ragMetrics">0 words • ~0 tokens • 0 RAG chunks (1k)</span>
+            <span id="contextBadge" class="rag-badge">Ready</span>
+          </div>
         </div>
       </section>
     </div>

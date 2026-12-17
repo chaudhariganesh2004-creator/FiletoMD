@@ -50,7 +50,7 @@ PAGES: tuple[PageSpec, ...] = (
             "Processes transiently up to 4 MB and deletes /tmp uploads immediately",
         ),
         drop_title="Drop any file here or click to browse",
-        drop_hint="Supports .pdf, .docx, .pptx, .xlsx, .xls, .html, .htm, .csv, .json, .xml, .txt, .md, .zip, .msg (max 4 MB)",
+        drop_hint="Supports .pdf, .docx, .pptx, .xlsx, .xls, .html, .htm, .csv, .json, .xml, .txt, .md, .zip, .msg",
         accept=".pdf,.docx,.pptx,.xlsx,.xls,.html,.htm,.csv,.json,.xml,.txt,.md,.zip,.msg",
         default_matrix="pdf",
         faqs=(
@@ -73,7 +73,7 @@ PAGES: tuple[PageSpec, ...] = (
             "Transient 4 MB serverless processing with zero account walls",
         ),
         drop_title="Drop a PDF document here or click to browse",
-        drop_hint="Focused on .pdf (also accepts .docx, .pptx, .xlsx, .html, .csv up to 4 MB)",
+        drop_hint="Focused on .pdf (also accepts .docx, .pptx, .xlsx, .html, .csv)",
         accept=".pdf,.docx,.pptx,.xlsx,.xls,.html,.htm,.csv,.json,.xml,.txt,.md,.zip,.msg",
         default_matrix="pdf",
         faqs=(
@@ -96,7 +96,7 @@ PAGES: tuple[PageSpec, ...] = (
             "Instant Raw & Rendered Preview with one-click .md export",
         ),
         drop_title="Drop a Word (.docx) file here or click to browse",
-        drop_hint="Focused on .docx (also accepts .pdf, .pptx, .xlsx, .html up to 4 MB)",
+        drop_hint="Focused on .docx (also accepts .pdf, .pptx, .xlsx, .html)",
         accept=".docx,.pdf,.pptx,.xlsx,.xls,.html,.htm,.csv,.json,.xml,.txt,.md,.zip,.msg",
         default_matrix="docx",
         faqs=(
@@ -119,7 +119,7 @@ PAGES: tuple[PageSpec, ...] = (
             "Strips heavy OOXML styling so LLMs read tabular metrics accurately",
         ),
         drop_title="Drop an Excel (.xlsx / .xls) or CSV file here",
-        drop_hint="Focused on .xlsx, .xls, .csv (also accepts .pdf, .docx, .json up to 4 MB)",
+        drop_hint="Focused on .xlsx, .xls, .csv (also accepts .pdf, .docx, .json)",
         accept=".xlsx,.xls,.csv,.pdf,.docx,.pptx,.html,.htm,.json,.xml,.txt,.md,.zip,.msg",
         default_matrix="xlsx",
         faqs=(
@@ -142,7 +142,7 @@ PAGES: tuple[PageSpec, ...] = (
             "Direct file upload prevents SSRF issues and crawler blocks",
         ),
         drop_title="Drop an HTML (.html / .htm) file here or click to browse",
-        drop_hint="Focused on .html, .htm (also accepts .xml, .json, .pdf, .docx up to 4 MB)",
+        drop_hint="Focused on .html, .htm (also accepts .xml, .json, .pdf, .docx)",
         accept=".html,.htm,.pdf,.docx,.pptx,.xlsx,.xls,.csv,.json,.xml,.txt,.md,.zip,.msg",
         default_matrix="html",
         faqs=(
@@ -165,7 +165,7 @@ PAGES: tuple[PageSpec, ...] = (
             "One-click Copy or Download .md with zero sign-up",
         ),
         drop_title="Drop a PowerPoint (.pptx) file here or click to browse",
-        drop_hint="Focused on .pptx (also accepts .pdf, .docx, .xlsx, .html up to 4 MB)",
+        drop_hint="Focused on .pptx (also accepts .pdf, .docx, .xlsx, .html)",
         accept=".pptx,.pdf,.docx,.xlsx,.xls,.html,.htm,.csv,.json,.xml,.txt,.md,.zip,.msg",
         default_matrix="pptx",
         faqs=(
@@ -507,8 +507,8 @@ def render_page(page: PageSpec) -> str:
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 16V4m0 0-4 4m4-4 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
           <p class="drop-title">{escape(page.drop_title)}</p>
-          <p class="drop-hint">{escape(page.drop_hint)}</p>
-          <input id="fileInput" type="file" accept="{escape(page.accept)}" hidden />
+          <p class="drop-hint">{escape(page.drop_hint)} • <strong id="limitHint">Batch up to 10 files</strong></p>
+          <input id="fileInput" type="file" accept="{escape(page.accept)}" multiple hidden />
         </div>
 
         <div class="wb-bar">
@@ -521,8 +521,16 @@ def render_page(page: PageSpec) -> str:
         </div>
 
         <div id="statusBanner" class="status-banner" role="status" aria-live="polite">
-          <span id="statusMsg">Drop a file or pick a sample above to convert.</span>
+          <span id="statusMsg">Drop one or more files, or pick a sample above.</span>
           <span id="fileInfo" class="file-pill">No file</span>
+        </div>
+
+        <div id="queuePanel" class="queue-panel hidden" aria-label="Batch conversion queue">
+          <div class="queue-head">
+            <span id="queueSummary">Batch queue (0/0)</span>
+            <button id="downloadAllBtn" type="button" class="btn subtle" disabled>Download Combined (.md)</button>
+          </div>
+          <div id="queueItems" class="queue-items"></div>
         </div>
 
         <div class="output-panel">
@@ -537,8 +545,19 @@ def render_page(page: PageSpec) -> str:
               <button id="downloadBtn" type="button" class="btn primary" disabled>Download .md</button>
             </div>
           </div>
+          <div class="cleaners-bar" aria-label="Markdown output enhancers">
+            <div class="cleaners-group">
+              <button type="button" class="chip-toggle" data-cleaner="cleanSpacing" aria-pressed="false">Clean Spacing</button>
+              <button type="button" class="chip-toggle" data-cleaner="frontmatter" aria-pressed="false">YAML Frontmatter</button>
+              <button type="button" class="chip-toggle" data-cleaner="aiPrompt" aria-pressed="false">AI Prompt Wrap</button>
+            </div>
+          </div>
           <textarea id="mdOutput" class="md-raw" readonly aria-label="Converted Markdown output" placeholder="# Converted Markdown will appear here..."></textarea>
           <div id="mdPreview" class="md-preview hidden" aria-label="Rendered Markdown preview"></div>
+          <div class="rag-strip" aria-label="LLM token and RAG chunk estimates">
+            <span id="ragMetrics">0 words • ~0 tokens • 0 RAG chunks (1k)</span>
+            <span id="contextBadge" class="rag-badge">Ready</span>
+          </div>
         </div>
       </section>
     </div>

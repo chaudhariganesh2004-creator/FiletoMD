@@ -17,7 +17,8 @@ from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, Response
 from markitdown import MarkItDown
 
-MAX_UPLOAD_BYTES = 4 * 1024 * 1024  # 4 MB safe margin under Vercel's 4.5 MB limit
+IS_VERCEL = bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
+MAX_UPLOAD_BYTES = (4 if IS_VERCEL else 50) * 1024 * 1024
 PUBLIC_DIR = (Path(__file__).resolve().parent.parent / "public").resolve()
 
 ALLOWED_EXTENSIONS = {
@@ -194,7 +195,9 @@ async def api_health() -> JSONResponse:
         {
             "ok": True,
             "service": "filetomd",
+            "environment": "vercel" if IS_VERCEL else "local",
             "maxUploadBytes": MAX_UPLOAD_BYTES,
+            "maxUploadMb": round(MAX_UPLOAD_BYTES / (1024 * 1024)),
             "supportedExtensions": sorted(ALLOWED_EXTENSIONS),
         },
     )
@@ -207,7 +210,7 @@ async def api_convert(request: Request) -> JSONResponse:
         limit_mb = round(MAX_UPLOAD_BYTES / (1024 * 1024), 1)
         return _json_response(
             413,
-            {"ok": False, "error": f"File exceeds {limit_mb} MB serverless upload limit."},
+            {"ok": False, "error": f"File exceeds {limit_mb} MB upload limit."},
         )
 
     data = await request.body()
