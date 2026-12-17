@@ -47,7 +47,7 @@ PAGES: tuple[PageSpec, ...] = (
         faqs=(
             ("Which file formats are supported?", "FiletoMD converts .pdf, .docx, .pptx, .xlsx, .xls, .html, .htm, .csv, .json, .xml, .txt, .md, .zip, and .msg files into .md."),
             ("Are uploaded files stored or logged?", "No. Files are written to a temporary /tmp file for conversion and deleted immediately inside a finally block with no-store response headers."),
-            ("Is FiletoMD affiliated with Microsoft?", "No. FiletoMD is an independent open-source web utility powered by Microsoft's MIT-licensed MarkItDown Python library."),
+            ("Is FiletoMD affiliated with Microsoft?", "No. FiletoMD is an independent MIT-licensed web utility built with open-source Python parsers (pdfminer.six, mammoth, openpyxl, python-pptx, markdownify, FastAPI)."),
         ),
     ),
     PageSpec(
@@ -62,7 +62,7 @@ PAGES: tuple[PageSpec, ...] = (
         drop_hint="Optimized for .pdf (also accepts DOCX, XLSX, PPTX, HTML, CSV)",
         accept=".pdf,.docx,.pptx,.xlsx,.xls,.html,.htm,.csv,.json,.xml,.txt,.md,.zip,.msg",
         faqs=(
-            ("How does PDF to Markdown handle complex layouts?", "FiletoMD runs MarkItDown's pdfplumber and pdfminer pipeline with automatic fallback to clean text extraction if font descriptors are malformed."),
+            ("How does PDF to Markdown handle complex layouts?", "FiletoMD extracts text via pure-Python pdfminer.six without native C++ crashes, handles malformed font descriptors cleanly, and preserves reading order."),
             ("What happens with scanned image-only PDFs?", "If a PDF contains only scanned images without an embedded text layer, FiletoMD returns a clear notice rather than silent empty output."),
             ("Can I convert multiple PDFs together?", "Yes. Drop up to 10 files into the queue and export them individually or as a single combined .md bundle."),
         ),
@@ -156,12 +156,12 @@ PAGES: tuple[PageSpec, ...] = (
 )
 
 FORMAT_ROWS = (
-    ("PDF", ".pdf", "pdfminer.six + pdfplumber", "Reading order, paragraphs, headings, fallback recovery", "/pdf-to-markdown"),
-    ("Word", ".docx", "mammoth + lxml", "Heading 1-6, lists, emphasis, links, tables", "/word-to-markdown"),
-    ("Spreadsheets", ".xlsx, .xls, .csv", "openpyxl + xlrd + pandas", "Multi-sheet sections and GFM pipe tables", "/excel-to-markdown"),
+    ("PDF", ".pdf", "pdfminer.six", "Reading order, paragraphs, headings, clean text flow", "/pdf-to-markdown"),
+    ("Word", ".docx", "mammoth + markdownify", "Heading 1-6, lists, emphasis, links, tables", "/word-to-markdown"),
+    ("Spreadsheets", ".xlsx, .xls, .csv", "openpyxl + xlrd + csv", "Multi-sheet sections and GFM pipe tables", "/excel-to-markdown"),
     ("Presentations", ".pptx", "python-pptx", "Slide titles, bullets, tables, speaker notes", "/ppt-to-markdown"),
     ("Web & Markup", ".html, .htm, .xml, .json", "beautifulsoup4 + markdownify + defusedxml", "Headings, links, lists, code blocks", "/html-to-markdown"),
-    ("Archives & Mail", ".zip, .msg", "markitdown + olefile", "Archive members and Outlook message headers/body", "/"),
+    ("Archives & Mail", ".zip, .msg", "zipfile + olefile", "Archive members and Outlook message headers/body", "/"),
 )
 
 
@@ -422,7 +422,7 @@ def render_page(page: PageSpec) -> str:
           <div class="spec-cell">
             <div class="spec-num">02 / PARSE</div>
             <h3>Format-Aware Engine</h3>
-            <p>MarkItDown routes each file to its native parser (pdfminer, mammoth, openpyxl, python-pptx, beautifulsoup4) and falls back cleanly on malformed PDF fonts.</p>
+            <p>Each file routes lazily to a lightweight, serverless-safe Python parser (pdfminer.six, mammoth, openpyxl, python-pptx, beautifulsoup4, markdownify) for fast cold starts.</p>
           </div>
           <div class="spec-cell">
             <div class="spec-num">03 / SCRUB</div>
@@ -507,7 +507,7 @@ def render_page(page: PageSpec) -> str:
       </div>
       <div class="footer-bottom">
         <div>Privacy: Uploaded files convert transiently in ephemeral /tmp storage and are deleted immediately. Zero retention, zero analytics tracking.</div>
-        <div>Attribution: Independent open-source utility powered by <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener noreferrer">microsoft/markitdown</a> (MIT License). Not affiliated with or endorsed by Microsoft Corporation.</div>
+        <div>Attribution: Independent open-source utility inspired by <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener noreferrer">microsoft/markitdown</a> and powered by permissive MIT/BSD Python parsers.</div>
       </div>
     </div>
   </footer>

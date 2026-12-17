@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="/styles.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "FiletoMD", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "description": "Convert PDF, DOCX, PPTX, XLSX, HTML, CSV, JSON, XML, ZIP, and MSG files into clean Markdown (.md) instantly for AI prompts, RAG pipelines, Obsidian, and Notion.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://opensource.org/licenses/MIT"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which file formats are supported?", "acceptedAnswer": {"@type": "Answer", "text": "FiletoMD converts .pdf, .docx, .pptx, .xlsx, .xls, .html, .htm, .csv, .json, .xml, .txt, .md, .zip, and .msg files into .md."}}, {"@type": "Question", "name": "Are uploaded files stored or logged?", "acceptedAnswer": {"@type": "Answer", "text": "No. Files are written to a temporary /tmp file for conversion and deleted immediately inside a finally block with no-store response headers."}}, {"@type": "Question", "name": "Is FiletoMD affiliated with Microsoft?", "acceptedAnswer": {"@type": "Answer", "text": "No. FiletoMD is an independent open-source web utility powered by Microsoft's MIT-licensed MarkItDown Python library."}}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "FiletoMD", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "description": "Convert PDF, DOCX, PPTX, XLSX, HTML, CSV, JSON, XML, ZIP, and MSG files into clean Markdown (.md) instantly for AI prompts, RAG pipelines, Obsidian, and Notion.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://opensource.org/licenses/MIT"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which file formats are supported?", "acceptedAnswer": {"@type": "Answer", "text": "FiletoMD converts .pdf, .docx, .pptx, .xlsx, .xls, .html, .htm, .csv, .json, .xml, .txt, .md, .zip, and .msg files into .md."}}, {"@type": "Question", "name": "Are uploaded files stored or logged?", "acceptedAnswer": {"@type": "Answer", "text": "No. Files are written to a temporary /tmp file for conversion and deleted immediately inside a finally block with no-store response headers."}}, {"@type": "Question", "name": "Is FiletoMD affiliated with Microsoft?", "acceptedAnswer": {"@type": "Answer", "text": "No. FiletoMD is an independent MIT-licensed web utility built with open-source Python parsers (pdfminer.six, mammoth, openpyxl, python-pptx, markdownify, FastAPI)."}}]}]}</script>
 </head>
 <body>
   <header class="topbar">
@@ -170,7 +170,7 @@
           <div class="spec-cell">
             <div class="spec-num">02 / PARSE</div>
             <h3>Format-Aware Engine</h3>
-            <p>MarkItDown routes each file to its native parser (pdfminer, mammoth, openpyxl, python-pptx, beautifulsoup4) and falls back cleanly on malformed PDF fonts.</p>
+            <p>Each file routes lazily to a lightweight, serverless-safe Python parser (pdfminer.six, mammoth, openpyxl, python-pptx, beautifulsoup4, markdownify) for fast cold starts.</p>
           </div>
           <div class="spec-cell">
             <div class="spec-num">03 / SCRUB</div>
@@ -198,12 +198,12 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td><a class="table-link" href="/pdf-to-markdown">PDF</a></td><td><code>.pdf</code></td><td><code>pdfminer.six + pdfplumber</code></td><td>Reading order, paragraphs, headings, fallback recovery</td></tr>
-            <tr><td><a class="table-link" href="/word-to-markdown">Word</a></td><td><code>.docx</code></td><td><code>mammoth + lxml</code></td><td>Heading 1-6, lists, emphasis, links, tables</td></tr>
-            <tr><td><a class="table-link" href="/excel-to-markdown">Spreadsheets</a></td><td><code>.xlsx, .xls, .csv</code></td><td><code>openpyxl + xlrd + pandas</code></td><td>Multi-sheet sections and GFM pipe tables</td></tr>
+              <tr><td><a class="table-link" href="/pdf-to-markdown">PDF</a></td><td><code>.pdf</code></td><td><code>pdfminer.six</code></td><td>Reading order, paragraphs, headings, clean text flow</td></tr>
+            <tr><td><a class="table-link" href="/word-to-markdown">Word</a></td><td><code>.docx</code></td><td><code>mammoth + markdownify</code></td><td>Heading 1-6, lists, emphasis, links, tables</td></tr>
+            <tr><td><a class="table-link" href="/excel-to-markdown">Spreadsheets</a></td><td><code>.xlsx, .xls, .csv</code></td><td><code>openpyxl + xlrd + csv</code></td><td>Multi-sheet sections and GFM pipe tables</td></tr>
             <tr><td><a class="table-link" href="/ppt-to-markdown">Presentations</a></td><td><code>.pptx</code></td><td><code>python-pptx</code></td><td>Slide titles, bullets, tables, speaker notes</td></tr>
             <tr><td><a class="table-link" href="/html-to-markdown">Web &amp; Markup</a></td><td><code>.html, .htm, .xml, .json</code></td><td><code>beautifulsoup4 + markdownify + defusedxml</code></td><td>Headings, links, lists, code blocks</td></tr>
-            <tr><td><a class="table-link" href="/">Archives &amp; Mail</a></td><td><code>.zip, .msg</code></td><td><code>markitdown + olefile</code></td><td>Archive members and Outlook message headers/body</td></tr>
+            <tr><td><a class="table-link" href="/">Archives &amp; Mail</a></td><td><code>.zip, .msg</code></td><td><code>zipfile + olefile</code></td><td>Archive members and Outlook message headers/body</td></tr>
             </tbody>
           </table>
         </div>
@@ -252,7 +252,7 @@ print(res.json()[&quot;markdown&quot;])</code></pre>
         <div class="faq-list">
           <details class="faq-item"><summary>Which file formats are supported?</summary><p>FiletoMD converts .pdf, .docx, .pptx, .xlsx, .xls, .html, .htm, .csv, .json, .xml, .txt, .md, .zip, and .msg files into .md.</p></details>
           <details class="faq-item"><summary>Are uploaded files stored or logged?</summary><p>No. Files are written to a temporary /tmp file for conversion and deleted immediately inside a finally block with no-store response headers.</p></details>
-          <details class="faq-item"><summary>Is FiletoMD affiliated with Microsoft?</summary><p>No. FiletoMD is an independent open-source web utility powered by Microsoft&#x27;s MIT-licensed MarkItDown Python library.</p></details>
+          <details class="faq-item"><summary>Is FiletoMD affiliated with Microsoft?</summary><p>No. FiletoMD is an independent MIT-licensed web utility built with open-source Python parsers (pdfminer.six, mammoth, openpyxl, python-pptx, markdownify, FastAPI).</p></details>
         </div>
       </div>
     </section>
@@ -274,7 +274,7 @@ print(res.json()[&quot;markdown&quot;])</code></pre>
       </div>
       <div class="footer-bottom">
         <div>Privacy: Uploaded files convert transiently in ephemeral /tmp storage and are deleted immediately. Zero retention, zero analytics tracking.</div>
-        <div>Attribution: Independent open-source utility powered by <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener noreferrer">microsoft/markitdown</a> (MIT License). Not affiliated with or endorsed by Microsoft Corporation.</div>
+        <div>Attribution: Independent open-source utility inspired by <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener noreferrer">microsoft/markitdown</a> and powered by permissive MIT/BSD Python parsers.</div>
       </div>
     </div>
   </footer>

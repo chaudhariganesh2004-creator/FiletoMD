@@ -2,7 +2,7 @@
 
 An independent, lightweight web interface and serverless API for converting PDF, Word (`.docx`), PowerPoint (`.pptx`), Excel (`.xlsx`, `.xls`), HTML, CSV, JSON, XML, ZIP, and Outlook (`.msg`) files into clean `.md` Markdown for AI prompts, RAG pipelines, Obsidian, and Notion.
 
-> **Disclaimer:** FiletoMD is an **independent, unofficial** web utility powered by the open-source [`microsoft/markitdown`](https://github.com/microsoft/markitdown) library (MIT License). It is not affiliated with, endorsed by, or operated by Microsoft Corporation.
+> **Disclaimer:** FiletoMD is an **independent** MIT-licensed web utility inspired by [`microsoft/markitdown`](https://github.com/microsoft/markitdown) and powered by lightweight serverless-safe Python parsers (`pdfminer.six`, `mammoth`, `openpyxl`, `xlrd`, `python-pptx`, `beautifulsoup4`, `markdownify`, `FastAPI`). It is not affiliated with or operated by Microsoft Corporation.
 
 ## Project Layout & SEO Routes (Vercel-Ready)
 
@@ -25,7 +25,7 @@ An independent, lightweight web interface and serverless API for converting PDF,
 │   ├── build_pages.py           # Generates SEO HTML routes & sitemap.xml
 │   └── dev_server.py            # Optional local server (http://127.0.0.1:8765)
 ├── pyproject.toml               # Explicit Vercel Python entrypoint (api.convert:app)
-├── requirements.txt             # Pinned MarkItDown document extras (no audio/ffmpeg/Azure)
+├── requirements.txt             # Slim serverless parsers (~18 MB total; zero native ML bloat)
 ├── vercel.json                  # cleanUrls, Python maxDuration: 60, bundle exclusions
 ├── LICENSE                      # MIT License
 └── THIRD_PARTY_NOTICES.md       # Upstream MIT notice & trademark compliance

@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="/styles.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "FiletoMD", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "description": "Convert PDF files to clean Markdown (.md) online. Extract readable headings, paragraphs, and structured text for LLMs, RAG pipelines, and Obsidian.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://opensource.org/licenses/MIT"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does PDF to Markdown handle complex layouts?", "acceptedAnswer": {"@type": "Answer", "text": "FiletoMD runs MarkItDown's pdfplumber and pdfminer pipeline with automatic fallback to clean text extraction if font descriptors are malformed."}}, {"@type": "Question", "name": "What happens with scanned image-only PDFs?", "acceptedAnswer": {"@type": "Answer", "text": "If a PDF contains only scanned images without an embedded text layer, FiletoMD returns a clear notice rather than silent empty output."}}, {"@type": "Question", "name": "Can I convert multiple PDFs together?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Drop up to 10 files into the queue and export them individually or as a single combined .md bundle."}}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "FiletoMD", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "description": "Convert PDF files to clean Markdown (.md) online. Extract readable headings, paragraphs, and structured text for LLMs, RAG pipelines, and Obsidian.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://opensource.org/licenses/MIT"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does PDF to Markdown handle complex layouts?", "acceptedAnswer": {"@type": "Answer", "text": "FiletoMD extracts text via pure-Python pdfminer.six without native C++ crashes, handles malformed font descriptors cleanly, and preserves reading order."}}, {"@type": "Question", "name": "What happens with scanned image-only PDFs?", "acceptedAnswer": {"@type": "Answer", "text": "If a PDF contains only scanned images without an embedded text layer, FiletoMD returns a clear notice rather than silent empty output."}}, {"@type": "Question", "name": "Can I convert multiple PDFs together?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Drop up to 10 files into the queue and export them individually or as a single combined .md bundle."}}]}]}</script>
 </head>
 <body>
   <header class="topbar">
@@ -170,7 +170,7 @@
           <div class="spec-cell">
             <div class="spec-num">02 / PARSE</div>
             <h3>Format-Aware Engine</h3>
-            <p>MarkItDown routes each file to its native parser (pdfminer, mammoth, openpyxl, python-pptx, beautifulsoup4) and falls back cleanly on malformed PDF fonts.</p>
+            <p>Each file routes lazily to a lightweight, serverless-safe Python parser (pdfminer.six, mammoth, openpyxl, python-pptx, beautifulsoup4, markdownify) for fast cold starts.</p>
           </div>
           <div class="spec-cell">
             <div class="spec-num">03 / SCRUB</div>
@@ -198,12 +198,12 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td><a class="table-link" href="/pdf-to-markdown">PDF</a></td><td><code>.pdf</code></td><td><code>pdfminer.six + pdfplumber</code></td><td>Reading order, paragraphs, headings, fallback recovery</td></tr>
-            <tr><td><a class="table-link" href="/word-to-markdown">Word</a></td><td><code>.docx</code></td><td><code>mammoth + lxml</code></td><td>Heading 1-6, lists, emphasis, links, tables</td></tr>
-            <tr><td><a class="table-link" href="/excel-to-markdown">Spreadsheets</a></td><td><code>.xlsx, .xls, .csv</code></td><td><code>openpyxl + xlrd + pandas</code></td><td>Multi-sheet sections and GFM pipe tables</td></tr>
+              <tr><td><a class="table-link" href="/pdf-to-markdown">PDF</a></td><td><code>.pdf</code></td><td><code>pdfminer.six</code></td><td>Reading order, paragraphs, headings, clean text flow</td></tr>
+            <tr><td><a class="table-link" href="/word-to-markdown">Word</a></td><td><code>.docx</code></td><td><code>mammoth + markdownify</code></td><td>Heading 1-6, lists, emphasis, links, tables</td></tr>
+            <tr><td><a class="table-link" href="/excel-to-markdown">Spreadsheets</a></td><td><code>.xlsx, .xls, .csv</code></td><td><code>openpyxl + xlrd + csv</code></td><td>Multi-sheet sections and GFM pipe tables</td></tr>
             <tr><td><a class="table-link" href="/ppt-to-markdown">Presentations</a></td><td><code>.pptx</code></td><td><code>python-pptx</code></td><td>Slide titles, bullets, tables, speaker notes</td></tr>
             <tr><td><a class="table-link" href="/html-to-markdown">Web &amp; Markup</a></td><td><code>.html, .htm, .xml, .json</code></td><td><code>beautifulsoup4 + markdownify + defusedxml</code></td><td>Headings, links, lists, code blocks</td></tr>
-            <tr><td><a class="table-link" href="/">Archives &amp; Mail</a></td><td><code>.zip, .msg</code></td><td><code>markitdown + olefile</code></td><td>Archive members and Outlook message headers/body</td></tr>
+            <tr><td><a class="table-link" href="/">Archives &amp; Mail</a></td><td><code>.zip, .msg</code></td><td><code>zipfile + olefile</code></td><td>Archive members and Outlook message headers/body</td></tr>
             </tbody>
           </table>
         </div>
@@ -250,7 +250,7 @@ print(res.json()[&quot;markdown&quot;])</code></pre>
           <p>Limits, privacy guarantees, and open-source licensing.</p>
         </div>
         <div class="faq-list">
-          <details class="faq-item"><summary>How does PDF to Markdown handle complex layouts?</summary><p>FiletoMD runs MarkItDown&#x27;s pdfplumber and pdfminer pipeline with automatic fallback to clean text extraction if font descriptors are malformed.</p></details>
+          <details class="faq-item"><summary>How does PDF to Markdown handle complex layouts?</summary><p>FiletoMD extracts text via pure-Python pdfminer.six without native C++ crashes, handles malformed font descriptors cleanly, and preserves reading order.</p></details>
           <details class="faq-item"><summary>What happens with scanned image-only PDFs?</summary><p>If a PDF contains only scanned images without an embedded text layer, FiletoMD returns a clear notice rather than silent empty output.</p></details>
           <details class="faq-item"><summary>Can I convert multiple PDFs together?</summary><p>Yes. Drop up to 10 files into the queue and export them individually or as a single combined .md bundle.</p></details>
         </div>
@@ -274,7 +274,7 @@ print(res.json()[&quot;markdown&quot;])</code></pre>
       </div>
       <div class="footer-bottom">
         <div>Privacy: Uploaded files convert transiently in ephemeral /tmp storage and are deleted immediately. Zero retention, zero analytics tracking.</div>
-        <div>Attribution: Independent open-source utility powered by <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener noreferrer">microsoft/markitdown</a> (MIT License). Not affiliated with or endorsed by Microsoft Corporation.</div>
+        <div>Attribution: Independent open-source utility inspired by <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener noreferrer">microsoft/markitdown</a> and powered by permissive MIT/BSD Python parsers.</div>
       </div>
     </div>
   </footer>
