@@ -6,6 +6,7 @@
   const fileInput = document.getElementById("fileInput");
   const fileInfo = document.getElementById("fileInfo");
   const limitHint = document.getElementById("limitHint");
+  const headerLimitMeta = document.getElementById("headerLimitMeta");
   const convertBtn = document.getElementById("convertBtn");
   const copyBtn = document.getElementById("copyBtn");
   const downloadBtn = document.getElementById("downloadBtn");
@@ -15,15 +16,15 @@
   const queuePanel = document.getElementById("queuePanel");
   const queueSummary = document.getElementById("queueSummary");
   const queueItems = document.getElementById("queueItems");
+  const emptyState = document.getElementById("emptyState");
   const mdOutput = document.getElementById("mdOutput");
   const mdPreview = document.getElementById("mdPreview");
-  const stats = document.getElementById("stats");
   const ragMetrics = document.getElementById("ragMetrics");
   const contextBadge = document.getElementById("contextBadge");
   const viewRawBtn = document.getElementById("viewRawBtn");
   const viewPreviewBtn = document.getElementById("viewPreviewBtn");
+  const copyApiSnippet = document.getElementById("copyApiSnippet");
 
-  // Batch items: { id, file, state: 'queued'|'working'|'done'|'error', sourceName, filename, rawMarkdown, elapsedMs, error }
   let queue = [];
   let activeId = null;
 
@@ -158,11 +159,12 @@
   function applyCleaners(rawMd, item) {
     let text = rawMd || "";
     if (cleaners.cleanSpacing) {
-      text = text
-        .replace(/\r\n/g, "\n")
-        .replace(/[ \t]+$/gm, "")
-        .replace(/\n{3,}/g, "\n\n")
-        .trim() + "\n";
+      text =
+        text
+          .replace(/\r\n/g, "\n")
+          .replace(/[ \t]+$/gm, "")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim() + "\n";
     }
     if (cleaners.frontmatter && item) {
       const estTok = Math.max(1, Math.round(text.length / 4));
@@ -173,15 +175,14 @@
     }
     if (cleaners.aiPrompt && item) {
       const safeSrc = (item.sourceName || "document").replace(/"/g, '\\"');
-      text =
-        `Analyze the following structured document and summarize key findings, numbers, and action items.\n\n<document name="${safeSrc}">\n${text.trim()}\n</document>\n`;
+      text = `Analyze the following structured document and summarize key findings, numbers, and action items.\n\n<document name="${safeSrc}">\n${text.trim()}\n</document>\n`;
     }
     return text;
   }
 
   function setStatus(kind, message) {
     if (!statusBanner || !statusMsg) return;
-    statusBanner.className = "status-banner" + (kind ? " " + kind : "");
+    statusBanner.className = "canvas-status" + (kind ? " " + kind : "");
     statusMsg.textContent = message;
   }
 
@@ -190,10 +191,13 @@
     const isPreview = mode === "preview";
     viewRawBtn.classList.toggle("active", !isPreview);
     viewPreviewBtn.classList.toggle("active", isPreview);
-    mdOutput.classList.toggle("hidden", isPreview);
-    mdPreview.classList.toggle("hidden", !isPreview);
-    if (isPreview) {
-      mdPreview.innerHTML = renderSafeMarkdown(mdOutput.value || "");
+
+    const hasContent = Boolean(mdOutput.value);
+    if (emptyState) emptyState.classList.toggle("hidden", hasContent);
+    mdOutput.classList.toggle("hidden", !hasContent || isPreview);
+    mdPreview.classList.toggle("hidden", !hasContent || !isPreview);
+    if (hasContent && isPreview) {
+      mdPreview.innerHTML = renderSafeMarkdown(mdOutput.value);
     }
   }
 
@@ -202,28 +206,20 @@
     const lines = text ? text.split(/\r?\n/).length : 0;
     const words = text.trim() ? text.trim().split(/\s+/).length : 0;
     const estTokens = text.trim() ? Math.max(1, Math.round(chars / 4)) : 0;
-    const chunks = Math.max(1, Math.ceil(estTokens / 1000));
-
-    if (stats) {
-      const msPart = item && item.elapsedMs != null ? ` • ${item.elapsedMs} ms` : "";
-      stats.textContent = item && item.state === "done"
-        ? `${item.filename} • ${lines} lines${msPart}`
-        : "Ready";
-    }
+    const chunks = estTokens ? Math.max(1, Math.ceil(estTokens / 1000)) : 0;
 
     if (ragMetrics) {
-      ragMetrics.textContent = `${words.toLocaleString()} words • ~${estTokens.toLocaleString()} tokens • ${estTokens ? chunks : 0} RAG chunk(s) (1k)`;
+      ragMetrics.textContent = `${lines} lines · ${words.toLocaleString()} words · ~${estTokens.toLocaleString()} tokens · ${chunks} chunk(s)`;
     }
 
     if (contextBadge) {
       if (!estTokens) {
         contextBadge.textContent = "Ready";
-      } else if (estTokens <= 128000) {
-        contextBadge.textContent = "Fits 128k Context";
-      } else if (estTokens <= 200000) {
-        contextBadge.textContent = "Fits 200k Context";
       } else {
-        contextBadge.textContent = "Fits 1M Context";
+        const ms = item && item.elapsedMs != null ? `${item.elapsedMs} ms · ` : "";
+        const windowLabel =
+          estTokens <= 128000 ? "128k" : estTokens <= 200000 ? "200k" : "1M";
+        contextBadge.textContent = `${ms}Fits ${windowLabel} context`;
       }
     }
   }
@@ -231,24 +227,19 @@
   function renderQueue() {
     if (!queuePanel || !queueItems || !queueSummary || !downloadAllBtn) return;
 
-    if (queue.length <= 1) {
-      queuePanel.classList.add("hidden");
-    } else {
-      queuePanel.classList.remove("hidden");
-    }
-
+    queuePanel.classList.toggle("hidden", queue.length === 0);
     const doneItems = queue.filter((q) => q.state === "done");
-    queueSummary.textContent = `Batch queue (${doneItems.length}/${queue.length} converted)`;
+    queueSummary.textContent = `Files (${doneItems.length}/${queue.length})`;
     downloadAllBtn.disabled = doneItems.length < 2;
 
     queueItems.innerHTML = "";
     queue.forEach((item) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "queue-chip" + (item.id === activeId ? " active" : "");
+      btn.className = "queue-row" + (item.id === activeId ? " active" : "");
       btn.setAttribute("data-state", item.state);
       btn.title = item.error ? `${item.file.name}: ${item.error}` : item.file.name;
-      btn.innerHTML = `<span class="q-dot" aria-hidden="true"></span><span class="q-name">${escapeHtml(item.file.name)}</span>`;
+      btn.innerHTML = `<span class="q-dot" aria-hidden="true"></span><span class="q-name">${escapeHtml(item.file.name)}</span><span class="q-size">${formatBytes(item.file.size)}</span>`;
       btn.addEventListener("click", () => {
         activeId = item.id;
         renderQueue();
@@ -264,6 +255,9 @@
       mdOutput.value = "";
       copyBtn.disabled = true;
       downloadBtn.disabled = true;
+      if (emptyState) emptyState.classList.remove("hidden");
+      mdOutput.classList.add("hidden");
+      mdPreview.classList.add("hidden");
       updateMetrics("", null);
       return;
     }
@@ -278,13 +272,14 @@
       copyBtn.disabled = false;
       downloadBtn.disabled = false;
       updateMetrics(processed, item);
-      if (viewPreviewBtn && viewPreviewBtn.classList.contains("active")) {
-        mdPreview.innerHTML = renderSafeMarkdown(processed);
-      }
+      setViewMode(viewPreviewBtn && viewPreviewBtn.classList.contains("active") ? "preview" : "raw");
     } else if (item.state === "error") {
       mdOutput.value = "";
       copyBtn.disabled = true;
       downloadBtn.disabled = true;
+      if (emptyState) emptyState.classList.remove("hidden");
+      mdOutput.classList.add("hidden");
+      mdPreview.classList.add("hidden");
       updateMetrics("", null);
       setStatus("error", item.error || "Conversion failed");
     } else {
@@ -374,7 +369,10 @@
     for (const item of queue) {
       setStatus("", `Converting ${item.file.name}...`);
       await convertItem(item);
-      if (item.id === activeId || (item.state === "done" && !queue.some((q) => q.id === activeId && q.state === "done"))) {
+      if (
+        item.id === activeId ||
+        (item.state === "done" && !queue.some((q) => q.id === activeId && q.state === "done"))
+      ) {
         activeId = item.id;
       }
       renderQueue();
@@ -388,10 +386,10 @@
         "ok",
         queue.length === 1
           ? `Converted to ${queue[0].filename} — temporary upload deleted.`
-          : `Converted all ${doneCount} files cleanly — temporary uploads deleted.`
+          : `Converted ${doneCount} files — temporary uploads deleted.`
       );
     } else if (doneCount && errCount) {
-      setStatus("error", `${doneCount} converted, ${errCount} failed. Click a red chip to inspect error.`);
+      setStatus("error", `${doneCount} converted, ${errCount} failed.`);
     } else if (queue[0] && queue[0].error) {
       setStatus("error", queue[0].error);
     }
@@ -417,7 +415,10 @@
       if (!meta || !meta.maxUploadBytes) return;
       maxUploadBytes = meta.maxUploadBytes;
       if (limitHint && meta.maxUploadMb) {
-        limitHint.textContent = `Max ${meta.maxUploadMb} MB/file (${meta.environment === "local" ? "local mode" : "serverless"}) • Up to ${MAX_BATCH} files`;
+        limitHint.textContent = `${meta.maxUploadMb} MB max · ${meta.environment === "local" ? "Local" : "Serverless"}`;
+      }
+      if (headerLimitMeta && meta.maxUploadMb) {
+        headerLimitMeta.textContent = `Up to ${meta.maxUploadMb} MB/file · Max ${MAX_BATCH} files`;
       }
     })
     .catch(() => {});
@@ -431,23 +432,17 @@
       }
     });
     fileInput.addEventListener("change", (e) => {
-      if (e.target.files && e.target.files.length) {
-        enqueueFiles(e.target.files);
-      }
+      if (e.target.files && e.target.files.length) enqueueFiles(e.target.files);
     });
     dropzone.addEventListener("dragover", (e) => {
       e.preventDefault();
       dropzone.classList.add("dragover");
     });
-    dropzone.addEventListener("dragleave", () => {
-      dropzone.classList.remove("dragover");
-    });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
     dropzone.addEventListener("drop", (e) => {
       e.preventDefault();
       dropzone.classList.remove("dragover");
-      if (e.dataTransfer.files && e.dataTransfer.files.length) {
-        enqueueFiles(e.dataTransfer.files);
-      }
+      if (e.dataTransfer.files && e.dataTransfer.files.length) enqueueFiles(e.dataTransfer.files);
     });
   }
 
@@ -459,8 +454,7 @@
     btn.addEventListener("click", () => {
       const sample = SAMPLES[btn.getAttribute("data-sample")];
       if (!sample) return;
-      const file = new File([sample.content], sample.name, { type: sample.type });
-      enqueueFiles([file]);
+      enqueueFiles([new File([sample.content], sample.name, { type: sample.type })]);
     });
   });
 
@@ -469,8 +463,7 @@
       const key = btn.getAttribute("data-cleaner");
       if (!key || !(key in cleaners)) return;
       cleaners[key] = !cleaners[key];
-      btn.classList.toggle("active", cleaners[key]);
-      btn.setAttribute("aria-pressed", cleaners[key] ? "true" : "false");
+      btn.setAttribute("aria-checked", cleaners[key] ? "true" : "false");
       renderActiveOutput();
     });
   });
@@ -498,59 +491,35 @@
     downloadAllBtn.addEventListener("click", () => {
       const doneItems = queue.filter((q) => q.state === "done");
       if (!doneItems.length) return;
-      const combined = doneItems
-        .map((it) => `<!-- File: ${it.sourceName} -->\n\n${applyCleaners(it.rawMarkdown, it).trim()}`)
-        .join("\n\n---\n\n") + "\n";
+      const combined =
+        doneItems
+          .map((it) => `<!-- File: ${it.sourceName} -->\n\n${applyCleaners(it.rawMarkdown, it).trim()}`)
+          .join("\n\n---\n\n") + "\n";
       triggerDownload("filetomd-bundle.md", combined);
       setStatus("ok", `Downloaded combined bundle (${doneItems.length} files).`);
     });
   }
 
-  // Interactive 4-Step Pipeline Switcher
-  const pipeTabs = document.querySelectorAll(".pipe-tab");
-  const pipePanels = document.querySelectorAll(".pipeline-stage");
-  pipeTabs.forEach((tab) => {
+  // Tabbed API Code Snippet Switcher (cURL | Python)
+  const codeTabs = document.querySelectorAll("[data-code-tab]");
+  const codePanels = document.querySelectorAll("[data-code-panel]");
+  codeTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
-      const target = tab.getAttribute("data-pipe");
-      pipeTabs.forEach((t) => {
-        const active = t.getAttribute("data-pipe") === target;
-        t.classList.toggle("active", active);
-        t.setAttribute("aria-selected", active ? "true" : "false");
-      });
-      pipePanels.forEach((p) => {
-        p.classList.toggle("hidden", p.getAttribute("data-pipe-panel") !== target);
-      });
+      const lang = tab.getAttribute("data-code-tab");
+      codeTabs.forEach((t) => t.classList.toggle("active", t.getAttribute("data-code-tab") === lang));
+      codePanels.forEach((p) => p.classList.toggle("hidden", p.getAttribute("data-code-panel") !== lang));
     });
   });
 
-  // Format Capability Matrix Switcher
-  const matrixBtns = document.querySelectorAll(".matrix-btn");
-  const matrixPanels = document.querySelectorAll(".matrix-detail");
-  matrixBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.getAttribute("data-format");
-      matrixBtns.forEach((b) => {
-        const active = b.getAttribute("data-format") === target;
-        b.classList.toggle("active", active);
-        b.setAttribute("aria-selected", active ? "true" : "false");
-      });
-      matrixPanels.forEach((p) => {
-        p.classList.toggle("hidden", p.getAttribute("data-format-panel") !== target);
-      });
-    });
-  });
-
-  // Code Snippet Copy Buttons
-  document.querySelectorAll("[data-copy-target]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const targetEl = document.getElementById(btn.getAttribute("data-copy-target"));
-      if (!targetEl) return;
-      await navigator.clipboard.writeText(targetEl.textContent || "");
-      const old = btn.textContent;
-      btn.textContent = "Copied";
+  if (copyApiSnippet) {
+    copyApiSnippet.addEventListener("click", async () => {
+      const visible = Array.from(codePanels).find((p) => !p.classList.contains("hidden"));
+      if (!visible) return;
+      await navigator.clipboard.writeText(visible.textContent || "");
+      copyApiSnippet.textContent = "Copied";
       setTimeout(() => {
-        btn.textContent = old;
-      }, 1600);
+        copyApiSnippet.textContent = "Copy";
+      }, 1500);
     });
-  });
+  }
 })();

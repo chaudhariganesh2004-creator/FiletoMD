@@ -3,148 +3,232 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FiletoMD Developer API &amp; Self-Hosting Docs | FiletoMD</title>
-  <meta name="description" content="Integrate FiletoMD&#x27;s stateless Python serverless POST /api/convert endpoint with curl or Python requests, or deploy your own MIT-licensed instance on Vercel." />
+  <title>API Reference | FiletoMD</title>
+  <meta name="description" content="Stateless POST /api/convert HTTP API documentation, cURL and Python examples, status codes, and payload limits for FiletoMD." />
   <meta name="robots" content="index, follow" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="FiletoMD" />
-  <meta property="og:title" content="FiletoMD Developer API &amp; Self-Hosting Docs | FiletoMD" />
-  <meta property="og:description" content="Integrate FiletoMD&#x27;s stateless Python serverless POST /api/convert endpoint with curl or Python requests, or deploy your own MIT-licensed instance on Vercel." />
+  <meta property="og:title" content="API Reference | FiletoMD" />
+  <meta property="og:description" content="Stateless POST /api/convert HTTP API documentation, cURL and Python examples, status codes, and payload limits for FiletoMD." />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="FiletoMD Developer API &amp; Self-Hosting Docs | FiletoMD" />
-  <meta name="twitter:description" content="Integrate FiletoMD&#x27;s stateless Python serverless POST /api/convert endpoint with curl or Python requests, or deploy your own MIT-licensed instance on Vercel." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300543f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='13' fill='%23c5e000'%3E.MD%3C/text%3E%3C/svg%3E" />
+  <meta name="twitter:title" content="API Reference | FiletoMD" />
+  <meta name="twitter:description" content="Stateless POST /api/convert HTTP API documentation, cURL and Python examples, status codes, and payload limits for FiletoMD." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2309090b'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='13' fill='%23ffffff'%3E.MD%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="/styles.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "FiletoMD", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "description": "Integrate FiletoMD's stateless Python serverless POST /api/convert endpoint with curl or Python requests, or deploy your own MIT-licensed instance on Vercel.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://opensource.org/licenses/MIT"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What headers does POST /api/convert require?", "acceptedAnswer": {"@type": "Answer", "text": "Send Content-Type: application/octet-stream, X-Filename: <your-file.ext>, and raw file bytes in the request body."}}, {"@type": "Question", "name": "What HTTP status codes should my client handle?", "acceptedAnswer": {"@type": "Answer", "text": "200 (converted), 400 (empty/missing Content-Length), 413 (> 4 MB), 415 (unsupported file extension), and 500 (parser error)."}}, {"@type": "Question", "name": "Can I deploy FiletoMD on my own Vercel account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Fork the MIT repo, import into Vercel, and keep default settings (public/ static + api/convert.py)."}}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "FiletoMD", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "description": "Stateless POST /api/convert HTTP API documentation, cURL and Python examples, status codes, and payload limits for FiletoMD.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://opensource.org/licenses/MIT"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What headers are required on POST /api/convert?", "acceptedAnswer": {"@type": "Answer", "text": "Send Content-Type: application/octet-stream, X-Filename: <name.ext>, and the raw binary body."}}, {"@type": "Question", "name": "What limits apply on Vercel vs. self-hosted local runs?", "acceptedAnswer": {"@type": "Answer", "text": "Vercel serverless functions cap request bodies at 4 MB (under the 4.5 MB edge ceiling); local Uvicorn instances allow up to 50 MB."}}, {"@type": "Question", "name": "Can I fork and self-host FiletoMD?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The repository is MIT-licensed and deploys cleanly to Vercel or any Python ASGI host."}}]}]}</script>
 </head>
 <body>
-  <div class="hero-shell">
-    <div class="container nav-wrap">
-      <header class="topbar">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-group">
         <a class="brand" href="/">
           <span class="brand-mark">.MD</span>
           <span>FiletoMD</span>
         </a>
-        <nav class="nav-links" aria-label="FiletoMD portal routes">
+        <span class="nav-sep" aria-hidden="true"></span>
+        <nav class="nav-links" aria-label="Converter formats">
           <a class="nav-link" href="/">All Files</a>
-          <a class="nav-link" href="/pdf-to-markdown">PDF</a>
-          <a class="nav-link" href="/word-to-markdown">Word</a>
-          <a class="nav-link" href="/excel-to-markdown">Excel</a>
-          <a class="nav-link" href="/html-to-markdown">HTML</a>
-          <a class="nav-link" href="/ppt-to-markdown">PowerPoint</a>
-          <a class="nav-link active" href="/api-docs">API Docs</a>
+            <a class="nav-link" href="/pdf-to-markdown">PDF</a>
+            <a class="nav-link" href="/word-to-markdown">Word</a>
+            <a class="nav-link" href="/excel-to-markdown">Excel</a>
+            <a class="nav-link" href="/html-to-markdown">HTML</a>
+            <a class="nav-link" href="/ppt-to-markdown">PowerPoint</a>
+            <a class="nav-link active" href="/api-docs">API</a>
         </nav>
-        <div class="nav-meta">
-          <a class="nav-gh" href="https://github.com/chaudhariganesh2004-creator/FiletoMD" target="_blank" rel="noopener noreferrer">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-            <span>MIT Source</span>
-          </a>
-        </div>
-      </header>
+      </div>
+      <div class="nav-right">
+        <span id="envPill" class="env-pill">
+          <span class="env-dot" aria-hidden="true"></span>
+          <span id="limitHint">Zero retention</span>
+        </span>
+        <a class="gh-link" href="https://github.com/chaudhariganesh2004-creator/FiletoMD" target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
     </div>
+  </header>
 
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <h1>Stateless HTTP API for file-to-Markdown pipelines.</h1>
-        <p class="hero-lead">Call POST /api/convert with raw binary bytes and an X-Filename header, or fork the MIT repository and deploy to Vercel in one click.</p>
-        <ul class="hero-specs">
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16.5 5.5L8 14l-4.5-4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Single POST /api/convert endpoint returning clean JSON + Markdown</span></li>
-            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16.5 5.5L8 14l-4.5-4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Strict extension allowlist, filename sanitization, and 4 MB ceiling</span></li>
-            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16.5 5.5L8 14l-4.5-4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zero database state — ephemeral /tmp deleted inside finally blocks</span></li>
-        </ul>
-        <div class="format-pills" aria-label="Quick format links">
-          <a class="format-pill" href="/pdf-to-markdown">.pdf</a>
-          <a class="format-pill" href="/word-to-markdown">.docx</a>
-          <a class="format-pill" href="/excel-to-markdown">.xlsx / .csv</a>
-          <a class="format-pill" href="/ppt-to-markdown">.pptx</a>
-          <a class="format-pill" href="/html-to-markdown">.html / .xml</a>
-          <a class="format-pill" href="/api-docs">POST /api/convert</a>
+  <main>
+    <div class="container">
+      <div class="studio-header">
+        <div>
+          <h1>API Reference</h1>
+          <p class="studio-subtitle">Stateless FastAPI endpoint for automated document-to-Markdown pipelines via POST /api/convert.</p>
         </div>
+        <span class="header-meta" id="headerLimitMeta">Up to 10 files per batch</span>
       </div>
 
-      <section class="workbench" aria-label="File to Markdown Converter Workbench">
-        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload file to convert to Markdown">
-          <div class="dropzone-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 16V4m0 0-4 4m4-4 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <p class="drop-title">Test POST /api/convert directly in the workbench</p>
-          <p class="drop-hint">Drop any supported file (max 4 MB) to inspect live /api/convert latency and JSON output • <strong id="limitHint">Batch up to 10 files</strong></p>
-          <input id="fileInput" type="file" accept=".pdf,.docx,.pptx,.xlsx,.xls,.html,.htm,.csv,.json,.xml,.txt,.md,.zip,.msg" multiple hidden />
-        </div>
-
-        <div class="wb-bar">
-          <div class="sample-row">
-            <span class="sample-label">Try sample:</span>
-            <button type="button" class="btn subtle" data-sample="csv">Revenue CSV</button>
-            <button type="button" class="btn subtle" data-sample="html">Release HTML</button>
-          </div>
-          <button id="convertBtn" type="button" class="btn primary" disabled>Convert to .md</button>
-        </div>
-
-        <div id="statusBanner" class="status-banner" role="status" aria-live="polite">
-          <span id="statusMsg">Drop one or more files, or pick a sample above.</span>
-          <span id="fileInfo" class="file-pill">No file</span>
-        </div>
-
-        <div id="queuePanel" class="queue-panel hidden" aria-label="Batch conversion queue">
-          <div class="queue-head">
-            <span id="queueSummary">Batch queue (0/0)</span>
-            <button id="downloadAllBtn" type="button" class="btn subtle" disabled>Download Combined (.md)</button>
-          </div>
-          <div id="queueItems" class="queue-items"></div>
-        </div>
-
-        <div class="output-panel">
-          <div class="output-toolbar">
-            <div class="seg-group" role="tablist" aria-label="Markdown output mode">
-              <button id="viewRawBtn" type="button" class="seg-btn active">Raw Markdown</button>
-              <button id="viewPreviewBtn" type="button" class="seg-btn">Rendered Preview</button>
+      <section class="studio-shell" aria-label="Document to Markdown Studio">
+        <aside class="studio-rail">
+          <div class="rail-block">
+            <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload files to convert to Markdown">
+              <div class="dropzone-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 16V4m0 0-4 4m4-4 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <p class="drop-title">Test POST /api/convert live</p>
+              <p class="drop-hint">Drop any supported file to inspect JSON conversion output and latency</p>
+              <input id="fileInput" type="file" accept=".pdf,.docx,.pptx,.xlsx,.xls,.html,.htm,.csv,.json,.xml,.txt,.md,.zip,.msg" multiple hidden />
             </div>
-            <span id="stats" class="stats-mono">Ready</span>
-            <div class="sample-row">
-              <button id="copyBtn" type="button" class="btn subtle" disabled>Copy</button>
+
+            <div class="sample-links">
+              <span>Try sample:</span>
+              <div class="sample-link-group">
+                <button type="button" class="link-btn" data-sample="csv">Revenue CSV</button>
+                <button type="button" class="link-btn" data-sample="html">Release HTML</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="queuePanel" class="rail-block hidden" aria-label="File batch queue">
+            <div class="rail-label">
+              <span id="queueSummary">Queue (0/0)</span>
+              <button id="downloadAllBtn" type="button" class="link-btn" disabled>Download bundle (.md)</button>
+            </div>
+            <div id="queueItems" class="queue-list"></div>
+          </div>
+
+          <div class="rail-block">
+            <div class="rail-label"><span>Output formatting</span></div>
+            <div class="option-list">
+              <div class="option-row">
+                <label for="sw-cleanSpacing">Trim extra blank lines</label>
+                <button id="sw-cleanSpacing" type="button" role="switch" aria-checked="false" data-cleaner="cleanSpacing" class="switch"></button>
+              </div>
+              <div class="option-row">
+                <label for="sw-frontmatter">Include YAML frontmatter</label>
+                <button id="sw-frontmatter" type="button" role="switch" aria-checked="false" data-cleaner="frontmatter" class="switch"></button>
+              </div>
+              <div class="option-row">
+                <label for="sw-aiPrompt">Wrap as LLM prompt</label>
+                <button id="sw-aiPrompt" type="button" role="switch" aria-checked="false" data-cleaner="aiPrompt" class="switch"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rail-footer">
+            Files convert inside ephemeral /tmp storage and are removed immediately after response.
+          </div>
+        </aside>
+
+        <section class="studio-canvas" aria-label="Markdown output canvas">
+          <div class="canvas-toolbar">
+            <div class="seg-group" role="tablist" aria-label="Output view mode">
+              <button id="viewRawBtn" type="button" class="seg-btn active">Markdown</button>
+              <button id="viewPreviewBtn" type="button" class="seg-btn">Preview</button>
+            </div>
+            <div class="canvas-actions">
+              <button id="convertBtn" type="button" class="btn" disabled>Re-run</button>
+              <button id="copyBtn" type="button" class="btn" disabled>Copy</button>
               <button id="downloadBtn" type="button" class="btn primary" disabled>Download .md</button>
             </div>
           </div>
-          <div class="cleaners-bar" aria-label="Markdown output enhancers">
-            <div class="cleaners-group">
-              <button type="button" class="chip-toggle" data-cleaner="cleanSpacing" aria-pressed="false">Clean Spacing</button>
-              <button type="button" class="chip-toggle" data-cleaner="frontmatter" aria-pressed="false">YAML Frontmatter</button>
-              <button type="button" class="chip-toggle" data-cleaner="aiPrompt" aria-pressed="false">AI Prompt Wrap</button>
+
+          <div id="statusBanner" class="canvas-status" role="status" aria-live="polite">
+            <span id="statusMsg">Waiting for file input.</span>
+            <span id="fileInfo" class="stats-mono">No file selected</span>
+          </div>
+
+          <div class="canvas-body">
+            <div id="emptyState" class="empty-state">
+              <p style="margin:0;font-weight:500;color:var(--ink)">Drop a document on the left to inspect converted Markdown.</p>
+              <p style="margin:4px 0 0;font-size:12.5px">Headings, pipe tables, lists, and code blocks preserve cleanly.</p>
+              <pre class="empty-code-sample"><code># Q4 Financial Summary
+
+| Segment    | Q4 Revenue | Growth |
+| ---        | ---        | ---    |
+| Enterprise | $198,500   | +39.8% |
+| Mid-Market | $114,200   | +29.2% |</code></pre>
             </div>
+            <textarea id="mdOutput" class="md-raw hidden" readonly aria-label="Converted Markdown output"></textarea>
+            <div id="mdPreview" class="md-preview hidden" aria-label="Rendered Markdown preview"></div>
           </div>
-          <textarea id="mdOutput" class="md-raw" readonly aria-label="Converted Markdown output" placeholder="# Converted Markdown will appear here..."></textarea>
-          <div id="mdPreview" class="md-preview hidden" aria-label="Rendered Markdown preview"></div>
-          <div class="rag-strip" aria-label="LLM token and RAG chunk estimates">
-            <span id="ragMetrics">0 words • ~0 tokens • 0 RAG chunks (1k)</span>
-            <span id="contextBadge" class="rag-badge">Ready</span>
+
+          <div class="canvas-footer">
+            <span id="ragMetrics">0 words · ~0 tokens · 0 chunks</span>
+            <span id="contextBadge">Ready</span>
           </div>
-        </div>
+        </section>
       </section>
     </div>
-  </div>
 
-  <main>
-    <section class="section-band" id="api">
-  <div class="container">
-    <div class="section-head">
-      <h2>Endpoint reference & status codes</h2>
-      <p>Send raw file bytes directly to /api/convert with an X-Filename header. No API key or SDK boilerplate needed for self-hosted deployments.</p>
-    </div>
-    <div class="api-grid">
-      <div class="code-card">
-        <div class="code-card-head"><span>cURL</span><button type="button" class="btn subtle" data-copy-target="snippet-curl">Copy</button></div>
-        <pre><code id="snippet-curl">curl -X POST https://your-domain.vercel.app/api/convert \
+    <section class="doc-section" id="how-it-works">
+      <div class="container">
+        <div class="doc-head">
+          <h2>Stateless architecture</h2>
+          <p>Deterministic parsing with zero file persistence.</p>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-cell">
+            <div class="spec-num">01 / INTAKE</div>
+            <h3>Validate &amp; Sanitize</h3>
+            <p>Payloads are bounded against the runtime size cap, directory paths are stripped via Path.name, and extensions must match the document allowlist.</p>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-num">02 / PARSE</div>
+            <h3>Format-Aware Engine</h3>
+            <p>MarkItDown routes each file to its native parser (pdfminer, mammoth, openpyxl, python-pptx, beautifulsoup4) and falls back cleanly on malformed PDF fonts.</p>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-num">03 / SCRUB</div>
+            <h3>Immediate Cleanup</h3>
+            <p>Temporary /tmp files are removed unconditionally inside a finally block before returning JSON with Cache-Control: no-store headers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="formats">
+      <div class="container">
+        <div class="doc-head">
+          <h2>Supported formats</h2>
+          <p>Select a dedicated converter route or drop any mix into the studio.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Format</th>
+                <th>Extensions</th>
+                <th>Parser</th>
+                <th>Preserved Output</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><a class="table-link" href="/pdf-to-markdown">PDF</a></td><td><code>.pdf</code></td><td><code>pdfminer.six + pdfplumber</code></td><td>Reading order, paragraphs, headings, fallback recovery</td></tr>
+            <tr><td><a class="table-link" href="/word-to-markdown">Word</a></td><td><code>.docx</code></td><td><code>mammoth + lxml</code></td><td>Heading 1-6, lists, emphasis, links, tables</td></tr>
+            <tr><td><a class="table-link" href="/excel-to-markdown">Spreadsheets</a></td><td><code>.xlsx, .xls, .csv</code></td><td><code>openpyxl + xlrd + pandas</code></td><td>Multi-sheet sections and GFM pipe tables</td></tr>
+            <tr><td><a class="table-link" href="/ppt-to-markdown">Presentations</a></td><td><code>.pptx</code></td><td><code>python-pptx</code></td><td>Slide titles, bullets, tables, speaker notes</td></tr>
+            <tr><td><a class="table-link" href="/html-to-markdown">Web &amp; Markup</a></td><td><code>.html, .htm, .xml, .json</code></td><td><code>beautifulsoup4 + markdownify + defusedxml</code></td><td>Headings, links, lists, code blocks</td></tr>
+            <tr><td><a class="table-link" href="/">Archives &amp; Mail</a></td><td><code>.zip, .msg</code></td><td><code>markitdown + olefile</code></td><td>Archive members and Outlook message headers/body</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="api">
+      <div class="container">
+        <div class="doc-head">
+          <h2>HTTP API</h2>
+          <p>Single stateless endpoint for scripts and CI pipelines.</p>
+        </div>
+        <div class="code-box">
+          <div class="code-bar">
+            <div class="code-tabs" role="tablist" aria-label="API code language">
+              <button type="button" class="code-tab active" data-code-tab="curl">cURL</button>
+              <button type="button" class="code-tab" data-code-tab="python">Python</button>
+            </div>
+            <button id="copyApiSnippet" type="button" class="code-copy">Copy</button>
+          </div>
+          <pre data-code-panel="curl"><code>curl -X POST https://your-domain.vercel.app/api/convert \
   -H &quot;Content-Type: application/octet-stream&quot; \
   -H &quot;X-Filename: Q4-Report.pdf&quot; \
   --data-binary @Q4-Report.pdf</code></pre>
-      </div>
-      <div class="code-card">
-        <div class="code-card-head"><span>Python (requests)</span><button type="button" class="btn subtle" data-copy-target="snippet-py">Copy</button></div>
-        <pre><code id="snippet-py">import requests
+          <pre data-code-panel="python" class="hidden"><code>import requests
 
 with open(&quot;Q4-Report.pdf&quot;, &quot;rb&quot;) as f:
     res = requests.post(
@@ -154,81 +238,34 @@ with open(&quot;Q4-Report.pdf&quot;, &quot;rb&quot;) as f:
         timeout=60,
     )
 print(res.json()[&quot;markdown&quot;])</code></pre>
+        </div>
+        
+      <div class="table-wrap" style="margin-top:20px">
+        <table class="data-table">
+          <thead><tr><th>Endpoint / Status</th><th>Behavior</th></tr></thead>
+          <tbody>
+            <tr><td><code>GET /api/convert</code></td><td>Returns active environment (<code>local</code> / <code>vercel</code>), <code>maxUploadBytes</code>, and <code>supportedExtensions</code>.</td></tr>
+            <tr><td><code>200 OK</code></td><td>JSON: <code>{ ok: true, sourceName, filename, bytesIn, markdown }</code>.</td></tr>
+            <tr><td><code>400 Bad Request</code></td><td>Empty request body or invalid upload stream.</td></tr>
+            <tr><td><code>413 Payload Too Large</code></td><td>Exceeds active size limit (4 MB on Vercel serverless, 50 MB local).</td></tr>
+            <tr><td><code>415 Unsupported Media Type</code></td><td>File extension is outside the safe document allowlist.</td></tr>
+            <tr><td><code>422 Unprocessable Entity</code></td><td>Password-protected or encrypted PDF detected.</td></tr>
+          </tbody>
+        </table>
       </div>
-    </div>
-    <div style="margin-top:20px" class="matrix-detail">
-  <h3>HTTP Status &amp; Limits</h3>
-  <table class="spec-table">
-    <tr><th>GET /api/convert</th><td>Returns service metadata, <code>maxUploadBytes</code> (<code>4194304</code>), and <code>supportedExtensions</code>.</td></tr>
-    <tr><th>200 OK</th><td>JSON payload: <code>{ ok, sourceName, filename, bytesIn, markdown }</code>.</td></tr>
-    <tr><th>400 Bad Request</th><td>Missing/invalid <code>Content-Length</code> or empty body.</td></tr>
-    <tr><th>413 Payload Too Large</th><td>File exceeds 4.0 MB limit (safe margin under Vercel 4.5 MB cap).</td></tr>
-    <tr><th>415 Unsupported Media Type</th><td>Extension is not in the safe document allowlist (audio/executables excluded).</td></tr>
-  </table>
-</div>
-  </div>
-</section>
-<section class="section-band" id="how-it-works">
-  <div class="container">
-    <div class="section-head">
-      <h2>Built for deterministic, zero-retention file parsing.</h2>
-      <p>Follow the four-stage stateless pipeline from raw upload to clean Markdown without storing user files.</p>
-    </div>
-    <div class="pipeline-shell">
-      <div class="pipeline-tabs" role="tablist" aria-label="Conversion pipeline stages">
-        <button type="button" role="tab" aria-selected="true" data-pipe="ingest" class="pipe-tab active"><span class="pipe-step">STEP 01</span><span class="pipe-name">Validate &amp; Sanitize</span></button>
-        <button type="button" role="tab" aria-selected="false" data-pipe="parse" class="pipe-tab"><span class="pipe-step">STEP 02</span><span class="pipe-name">MarkItDown Engine</span></button>
-        <button type="button" role="tab" aria-selected="false" data-pipe="diff" class="pipe-tab"><span class="pipe-step">STEP 03</span><span class="pipe-name">Before vs. After</span></button>
-        <button type="button" role="tab" aria-selected="false" data-pipe="scrub" class="pipe-tab"><span class="pipe-step">STEP 04</span><span class="pipe-name">Zero Retention</span></button>
       </div>
-      <div data-pipe-panel="ingest" class="pipeline-stage"><div class="pipe-copy"><h3>Edge-safe intake before parsing</h3><p>Every upload is checked against a strict 4.0 MB payload cap (safely under Vercel&#x27;s 4.5 MB ceiling), stripped of any directory path components via Path.name, and matched against a 14-extension allowlist.</p><a class="btn" href="/api-docs">Read API &amp; Security Specs</a></div><div class="pipe-code"><pre><code>REQUEST HEADERS
-POST /api/convert
-X-Filename: ../../reports/Q4-Invoice.pdf
-Content-Length: 412800  (&lt;= 4,194,304 bytes OK)
+    </section>
 
-SANITIZED
-safe_name -&gt; &quot;Q4-Invoice.pdf&quot;
-suffix    -&gt; &quot;.pdf&quot; (allowlisted)</code></pre></div></div>
-      <div data-pipe-panel="parse" class="pipeline-stage hidden"><div class="pipe-copy"><h3>Format-aware extraction in /tmp</h3><p>The verified buffer is written to an isolated tempfile and routed through Microsoft&#x27;s MIT-licensed MarkItDown parser (pdfminer.six, mammoth, openpyxl, python-pptx, beautifulsoup4).</p><a class="btn" href="/api-docs">Read API &amp; Security Specs</a></div><div class="pipe-code"><pre><code>RUNTIME PIPELINE
-tmp_path = tempfile.NamedTemporaryFile(suffix=&#x27;.pdf&#x27;)
-markdown = MarkItDown().convert(tmp_path).text_content
-
-PARSERS BUNDLED
-.pdf  -&gt; pdfminer.six / pdfplumber
-.docx -&gt; mammoth + lxml
-.xlsx -&gt; openpyxl + pandas
-.pptx -&gt; python-pptx</code></pre></div></div>
-      <div data-pipe-panel="diff" class="pipeline-stage hidden"><div class="pipe-copy"><h3>Strip markup noise for AI &amp; docs</h3><p>Heavy PDF layout streams and Office XML tags bloat LLM context windows. FiletoMD emits compact GitHub-Flavored Markdown with headings, pipe tables, and lists intact.</p><a class="btn" href="/api-docs">Read API &amp; Security Specs</a></div><div class="pipe-code"><pre><code>BEFORE (HTML / Office XML clutter)
-&lt;table class=&quot;MsoTableGrid&quot;&gt;&lt;tr&gt;&lt;td width=&quot;210&quot;&gt;&lt;p&gt;
-  &lt;span style=&quot;font-size:11pt&quot;&gt;Q4 Revenue&lt;/span&gt;
-&lt;/p&gt;&lt;/td&gt;&lt;td&gt;$198,500&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-
-AFTER (FiletoMD Output)
-| Metric | Value |
-| --- | --- |
-| Q4 Revenue | $198,500 |</code></pre></div></div>
-      <div data-pipe-panel="scrub" class="pipeline-stage hidden"><div class="pipe-copy"><h3>Immediate temp file cleanup</h3><p>Conversion responses include Cache-Control: no-store and X-Content-Type-Options: nosniff, while the finally block deletes the temporary file immediately before returning JSON.</p><a class="btn" href="/api-docs">Read API &amp; Security Specs</a></div><div class="pipe-code"><pre><code>RESPONSE &amp; CLEANUP
-finally:
-    if tmp_path and os.path.exists(tmp_path):
-        os.remove(tmp_path)
-
-HTTP/1.1 200 OK
-Cache-Control: no-store
-X-Content-Type-Options: nosniff</code></pre></div></div>
-    </div>
-  </div>
-</section>
-
-    <section class="section-band alt" id="faq">
+    <section class="doc-section" id="faq">
       <div class="container">
-        <div class="section-head">
-          <h2>Frequently asked questions</h2>
-          <p>Technical limits, retention guarantees, and open-source licensing details.</p>
+        <div class="doc-head">
+          <h2>Questions</h2>
+          <p>Limits, privacy guarantees, and open-source licensing.</p>
         </div>
         <div class="faq-list">
-          <details class="faq-item"><summary>What headers does POST /api/convert require?</summary><p>Send Content-Type: application/octet-stream, X-Filename: &lt;your-file.ext&gt;, and raw file bytes in the request body.</p></details>
-        <details class="faq-item"><summary>What HTTP status codes should my client handle?</summary><p>200 (converted), 400 (empty/missing Content-Length), 413 (&gt; 4 MB), 415 (unsupported file extension), and 500 (parser error).</p></details>
-        <details class="faq-item"><summary>Can I deploy FiletoMD on my own Vercel account?</summary><p>Yes. Fork the MIT repo, import into Vercel, and keep default settings (public/ static + api/convert.py).</p></details>
+          <details class="faq-item"><summary>What headers are required on POST /api/convert?</summary><p>Send Content-Type: application/octet-stream, X-Filename: &lt;name.ext&gt;, and the raw binary body.</p></details>
+          <details class="faq-item"><summary>What limits apply on Vercel vs. self-hosted local runs?</summary><p>Vercel serverless functions cap request bodies at 4 MB (under the 4.5 MB edge ceiling); local Uvicorn instances allow up to 50 MB.</p></details>
+          <details class="faq-item"><summary>Can I fork and self-host FiletoMD?</summary><p>Yes. The repository is MIT-licensed and deploys cleanly to Vercel or any Python ASGI host.</p></details>
         </div>
       </div>
     </section>
@@ -236,35 +273,21 @@ X-Content-Type-Options: nosniff</code></pre></div></div>
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h3>FiletoMD</h3>
-          <p style="margin:0;font-size:13px;line-height:1.6;max-width:40ch">
-            Stateless file-to-Markdown workspace built for developers, writers, and AI engineers. Runs on ephemeral /tmp storage with zero database persistence.
-          </p>
-        </div>
-        <div class="footer-col">
-          <h3>Converters</h3>
-          <ul>
-            <li><a href="/pdf-to-markdown">PDF to Markdown</a></li>
-            <li><a href="/word-to-markdown">Word (DOCX) to Markdown</a></li>
-            <li><a href="/excel-to-markdown">Excel &amp; CSV to Markdown</a></li>
-            <li><a href="/html-to-markdown">HTML to Markdown</a></li>
-            <li><a href="/ppt-to-markdown">PowerPoint to Markdown</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h3>Developers &amp; License</h3>
-          <ul>
-            <li><a href="/api-docs">API Reference (/api/convert)</a></li>
-            <li><a href="https://github.com/chaudhariganesh2004-creator/FiletoMD" target="_blank" rel="noopener noreferrer">GitHub Repository (MIT)</a></li>
-            <li><a href="https://github.com/chaudhariganesh2004-creator/FiletoMD/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer">Third-Party Notices</a></li>
-          </ul>
+      <div class="footer-top">
+        <span style="font-weight:600;color:var(--ink)">FiletoMD</span>
+        <div class="footer-links">
+          <a href="/pdf-to-markdown">PDF</a>
+          <a href="/word-to-markdown">Word</a>
+          <a href="/excel-to-markdown">Excel</a>
+          <a href="/html-to-markdown">HTML</a>
+          <a href="/ppt-to-markdown">PowerPoint</a>
+          <a href="/api-docs">API Docs</a>
+          <a href="https://github.com/chaudhariganesh2004-creator/FiletoMD" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
-      <div class="footer-legal">
-        <div><strong>Privacy:</strong> Uploaded files (max 4.0 MB) are converted transiently and deleted immediately inside a <code>finally</code> block. Nothing is retained or logged.</div>
-        <div><strong>Attribution:</strong> FiletoMD is an independent, unofficial open-source web utility powered by <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener noreferrer">microsoft/markitdown</a> (MIT License). Not affiliated with, endorsed by, or operated by Microsoft Corporation.</div>
+      <div class="footer-bottom">
+        <div>Privacy: Uploaded files convert transiently in ephemeral /tmp storage and are deleted immediately. Zero retention, zero analytics tracking.</div>
+        <div>Attribution: Independent open-source utility powered by <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener noreferrer">microsoft/markitdown</a> (MIT License). Not affiliated with or endorsed by Microsoft Corporation.</div>
       </div>
     </div>
   </footer>
